@@ -13,8 +13,8 @@ On an iPhone, open that link in Safari, tap **Share**, then **Add to Home Screen
 ## Try it
 
 1. Sign in with any button. No account is made.
-2. **Initiation:** type made-up details. They appear on your passport and passes.
-3. **Scan card:** tick **Don't scan**, or continue and press the shutter. Your camera is never used.
+2. Tap **Add passport**.
+3. Press the shutter to scan the photo page. It belongs to Maya Carter, the sample holder, and your camera is never used.
 4. Watch the passport open, the iPhone read it, and the face scan.
 5. Choose any six-digit PIN, twice.
 6. Look around: open the passport, plan a trip, show your airport pass.
@@ -65,3 +65,4 @@ Then open <http://localhost:8000>. (Opening `index.html` by double-clicking will
 - U.S. coat of arms: Wikimedia Commons, public domain
 - Colors and type scale follow the [U.S. Web Design System](https://designsystem.digital.gov/) and the VA mobile design tokens
 - Apple, Google, Chase, Marriott and Target marks belong to their owners and appear only to illustrate the design
+- The iPhone frame and status bar around the app are mock-up artwork of Apple hardware, shown only to present the design

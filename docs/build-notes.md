@@ -23,18 +23,17 @@ The design is the canvas "US Digital ID app concept". When building it with Clau
 ## Sign-in
 
 - Apple, Google, phone and email are design only: no SDKs, accounts or stored details.
-- Every option goes to Initiation.
+- Every option goes to Add your passport.
 
-## Initiation and printing
+## Adding the passport
 
-- Collect made-up details, keep them on the phone, and use them across the app.
-- Print only the practice card, with expo-print (AirPrint). Never offer a passport page to print or export.
-- Don't scan skips the camera and goes straight to the passport.
+- No forms: scanning the photo page supplies every detail, and the app uses them everywhere.
+- The sample holder is the only identity. Never offer a passport page to print or export.
 - The sample passport page always keeps its SPECIMEN print and not-a-document code lines.
 
 ## Screen order
 
-- Sign in, Initiation, Practice card, Scan photo page, Got your photo page, Hold iPhone to passport, Face scan, Create PIN, Home.
+- Sign in, Add your passport, Scan photo page, Got your photo page, Hold iPhone to passport, Face scan, Create PIN, Home.
 
 ## Style
 

@@ -1,4 +1,4 @@
-// Who you made up: formats the typed details and prints them onto the sample pages and the practice card.
+// The sample holder: formats the details and prints them onto the sample passport pages.
 const DEFAULTS = { given: 'Maya Elena', surname: 'Carter', born: '1994-03-14', sex: 'F', place: 'Oregon, U.S.A.', nationality: 'United States of America', issued: '2023-08-03', authority: 'United States Department of State' };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -38,26 +38,6 @@ const stamp = (x, cx, cy, alpha) => {
   x.restore();
 };
 
-function drawCard(p) {
-  const c = board(1500, 1056), x = c.getContext('2d');
-  x.fillStyle = '#ffffff'; x.fillRect(0, 0, 1500, 1056);
-  x.fillStyle = '#162e51'; x.fillRect(0, 0, 1500, 230);
-  x.fillStyle = '#ffffff'; x.textAlign = 'center';
-  x.font = '700 78px "Public Sans", Helvetica, sans-serif'; x.fillText('Scan card', 750, 128);
-  x.font = '44px "Public Sans", Helvetica, sans-serif'; x.fillText('U.S. Digital ID', 750, 194);
-  x.strokeStyle = '#005ea2'; x.lineWidth = 18; x.lineCap = 'round';
-  for (const [px, py, dx, dy] of [[330, 330, 1, 1], [1170, 330, -1, 1], [330, 800, 1, -1], [1170, 800, -1, -1]]) {
-    x.beginPath(); x.moveTo(px, py + 110 * dy); x.lineTo(px, py); x.lineTo(px + 110 * dx, py); x.stroke();
-  }
-  x.fillStyle = '#1b1b1b';
-  fit(x, 'For ' + p.first, 750, 540, 96, '"Public Sans", Helvetica, sans-serif', '700', 700);
-  x.fillStyle = '#565c65';
-  x.font = '52px "Public Sans", Helvetica, sans-serif'; x.fillText('Hold this up to your camera', 750, 640);
-  x.fillStyle = '#b50909';
-  x.font = '700 52px "Public Sans", Helvetica, sans-serif'; x.fillText('NOT AN ID · NOT A DOCUMENT', 750, 950);
-  return c;
-}
-
 async function identity(form, urls) {
   const p = person(form);
   if (document.fonts) await Promise.all(['700 78px "Public Sans"', '50px OCRB', '88px "Homemade Apple"'].map((f) => document.fonts.load(f).catch(() => null)));
@@ -82,8 +62,7 @@ async function identity(form, urls) {
   fit(y, p.signature, 0, 0, 88, '"Homemade Apple", cursive', '', 760);
   y.restore();
 
-  const card = drawCard(p);
-  return Object.assign({}, p, { pageCanvas: page, signCanvas: sign, pageUrl: page.toDataURL('image/jpeg', 0.9), cardUrl: card.toDataURL('image/jpeg', 0.9) });
+  return Object.assign({}, p, { pageCanvas: page, signCanvas: sign, pageUrl: page.toDataURL('image/jpeg', 0.9) });
 }
 
 class Child {
@@ -94,41 +73,6 @@ class Child {
 const C_signin = (() => {
 class Component extends Child {
   renderVals() { return {}; }
-}
-return Component;
-})();
-const C_init = (() => {
-class Component extends Child {
-  constructor(props) { super(props); this.state = { f: Object.assign({}, DEFAULTS, this.props.form || {}) }; }
-  renderVals() {
-    const f = this.state.f, set = {};
-    Object.keys(DEFAULTS).forEach((key) => {
-      set[key] = (event) => {
-        const next = Object.assign({}, this.state.f, { [key]: event.target.value });
-        if (this.props.save) this.props.save(next);
-        this.setState({ f: next });
-      };
-    });
-    return { f, set };
-  }
-}
-return Component;
-})();
-const C_print = (() => {
-class Component extends Child {
-  constructor(props) { super(props); this.state = { skip: false, sheet: false, card: '' }; }
-  componentDidMount() { if (!this.props.me) this.setState({ card: drawCard(person(DEFAULTS)).toDataURL('image/jpeg', 0.9) }); }
-  renderVals() {
-    const { skip, sheet, card } = this.state;
-    return {
-      me: this.props.me || { cardUrl: card },
-      skip, sheet, scanning: !skip,
-      edge: skip ? '#005ea2' : '#565c65', fill: skip ? '#005ea2' : '#ffffff',
-      toggle: () => this.setState({ skip: !skip }),
-      openSheet: () => this.setState({ sheet: true }),
-      closeSheet: () => this.setState({ sheet: false })
-    };
-  }
 }
 return Component;
 })();
@@ -592,8 +536,8 @@ class Component extends Child {
       ink.textAlign = 'center';
       ink.textBaseline = 'middle';
       ink.globalAlpha = 1 - toFace;
-      ink.fillText('9:41', 53, 29);
-      ink.fillRect(322, 24, 24, 12);
+      ink.fillText('9:41', 80, 31);
+      ink.fillRect(326, 25, 24, 12);
       ink.globalAlpha = 1;
       if (toFace < 1) {
         ink.globalAlpha = 1 - toFace;
@@ -855,7 +799,7 @@ class Component extends Child {
       isFace: step === 'face',
       faceTitle: done ? 'Face matched' : 'Turn your head slowly',
       faceDone: done,
-      sway: done || s.note ? 'translate(0px, 0px) scale(-1.12, 1.12)' : 'translate(' + cur.dx + 'px, ' + cur.dy + 'px) scale(-1.16, 1.16)',
+      sway: done || s.note ? 'scale(-1, 1)' : 'translate(' + cur.dx + 'px, ' + cur.dy + 'px) scale(-1, 1)',
       ticks,
       status: done ? 'All four sectors complete' : (s.note || cur.prompt),
       statusColor: done || s.note ? '#34C07A' : '#ffffff',
@@ -1703,8 +1647,8 @@ class Component extends Child {
 }
 return Component;
 })();
-const CLASSES = { signin: C_signin, init: C_init, print: C_print, setup: C_setup, pin: C_pin, chipfail: C_chipfail, facefail: C_facefail, home: C_home, trips: C_trips, trip: C_trip, checkpoint: C_checkpoint, activity: C_activity, settings: C_settings };
-const SCREENS = {"SignIn": ["signin", null], "Initiation": ["init", null], "PrintCard": ["print", null], "Scan": ["setup", "scan"], "Reveal": ["setup", "reveal"], "Chip": ["setup", "chip"], "FaceScan": ["setup", "face"], "Pin": ["pin", null], "ChipFailed": ["chipfail", null], "FaceFailed": ["facefail", null], "Welcome": ["init", null], "Home": ["home", null], "Trips": ["trips", "list"], "NewTrip": ["trips", "new"], "Travelers": ["trips", "travelers"], "Verify": ["trips", "verify"], "Trip": ["trip", "trip"], "Pass": ["trip", "pass"], "Declare": ["trip", "declare"], "BorderPass": ["trip", "border"], "Checkpoint": ["checkpoint", null], "Activity": ["activity", "list"], "Detail": ["activity", "r4"], "Settings": ["settings", "profile"], "ChangePin": ["settings", "pin"]};
+const CLASSES = { signin: C_signin, setup: C_setup, pin: C_pin, chipfail: C_chipfail, facefail: C_facefail, home: C_home, trips: C_trips, trip: C_trip, checkpoint: C_checkpoint, activity: C_activity, settings: C_settings };
+const SCREENS = {"SignIn": ["signin", null], "Scan": ["setup", "scan"], "Reveal": ["setup", "reveal"], "Chip": ["setup", "chip"], "FaceScan": ["setup", "face"], "Pin": ["pin", null], "ChipFailed": ["chipfail", null], "FaceFailed": ["facefail", null], "Welcome": ["setup", "welcome"], "Home": ["home", null], "Trips": ["trips", "list"], "NewTrip": ["trips", "new"], "Travelers": ["trips", "travelers"], "Verify": ["trips", "verify"], "Trip": ["trip", "trip"], "Pass": ["trip", "pass"], "Declare": ["trip", "declare"], "BorderPass": ["trip", "border"], "Checkpoint": ["checkpoint", null], "Activity": ["activity", "list"], "Detail": ["activity", "r4"], "Settings": ["settings", "profile"], "ChangePin": ["settings", "pin"]};
 const KEEP = { trips: ['added', 'two'], trip: ['two', 'a', 'sent'], settings: ['on', 'two'], activity: ['erased', 'reported'] };
 const URLS = { page: 'assets/sample-photo-page.jpg', sign: 'assets/sample-signature-page.jpg' };
 class Component extends DCLogic {
@@ -1753,23 +1697,20 @@ class Component extends DCLogic {
   }
 
   show(name) {
-    const from = this.family;
     this.leave();
     // removing the passport starts over
     if (name === 'Welcome') this.reset();
     this.family = null;
     this.setState({ family: null });
-    const auto = from === 'print';
     clearTimeout(this.next);
-    this.next = setTimeout(() => this.build().then(() => this.mount(name, auto)), 20);
+    this.next = setTimeout(() => this.build().then(() => this.mount(name)), 20);
   }
 
-  mount(name, auto) {
+  mount(name) {
     const [family, start] = SCREENS[name];
     const child = new CLASSES[family]({
-      start, auto, me: this.me, form: this.form,
-      save: (form) => { this.form = form; },
-      exit: () => this.show('Initiation')
+      start, me: this.me,
+      exit: () => this.show('Welcome')
     });
     Object.assign(child.state, this.memory[family] || {});
     if ((family === 'trips' || family === 'trip') && this.memory.travelers !== undefined) child.state.two = this.memory.travelers;
