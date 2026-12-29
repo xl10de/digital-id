@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Passport added</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.sq12{border-radius:8px;clip-path:shape(from 12.80px 0px, hline to calc(100% - 12.80px), curve by 8.43px 0.87px with 4.48px 0px / 6.72px 0px, arc by 3.50px 3.50px of 8.00px cw small, curve by 0.87px 8.43px with 0.87px 1.71px / 0.87px 3.95px, vline to calc(100% - 12.80px), curve by -0.87px 8.43px with 0px 4.48px / 0px 6.72px, arc by -3.50px 3.50px of 8.00px cw small, curve by -8.43px 0.87px with -1.71px 0.87px / -3.95px 0.87px, hline to 12.80px, curve by -8.43px -0.87px with -4.48px 0px / -6.72px 0px, arc by -3.50px -3.50px of 8.00px cw small, curve by -0.87px -8.43px with -0.87px -1.71px / -0.87px -3.95px, vline to 12.80px, curve by 0.87px -8.43px with 0px -4.48px / 0px -6.72px, arc by 3.50px -3.50px of 8.00px cw small, curve by 8.43px -0.87px with 1.71px -0.87px / 3.95px -0.87px, close)}
+.sq16{border-radius:8px;clip-path:shape(from 12.80px 0px, hline to calc(100% - 12.80px), curve by 8.43px 0.87px with 4.48px 0px / 6.72px 0px, arc by 3.50px 3.50px of 8.00px cw small, curve by 0.87px 8.43px with 0.87px 1.71px / 0.87px 3.95px, vline to calc(100% - 12.80px), curve by -0.87px 8.43px with 0px 4.48px / 0px 6.72px, arc by -3.50px 3.50px of 8.00px cw small, curve by -8.43px 0.87px with -1.71px 0.87px / -3.95px 0.87px, hline to 12.80px, curve by -8.43px -0.87px with -4.48px 0px / -6.72px 0px, arc by -3.50px -3.50px of 8.00px cw small, curve by -0.87px -8.43px with -0.87px -1.71px / -0.87px -3.95px, vline to 12.80px, curve by 0.87px -8.43px with 0px -4.48px / 0px -6.72px, arc by 3.50px -3.50px of 8.00px cw small, curve by 8.43px -0.87px with 1.71px -0.87px / 3.95px -0.87px, close)}
+.sq18{border-radius:8px;clip-path:shape(from 12.80px 0px, hline to calc(100% - 12.80px), curve by 8.43px 0.87px with 4.48px 0px / 6.72px 0px, arc by 3.50px 3.50px of 8.00px cw small, curve by 0.87px 8.43px with 0.87px 1.71px / 0.87px 3.95px, vline to calc(100% - 12.80px), curve by -0.87px 8.43px with 0px 4.48px / 0px 6.72px, arc by -3.50px 3.50px of 8.00px cw small, curve by -8.43px 0.87px with -1.71px 0.87px / -3.95px 0.87px, hline to 12.80px, curve by -8.43px -0.87px with -4.48px 0px / -6.72px 0px, arc by -3.50px -3.50px of 8.00px cw small, curve by -0.87px -8.43px with -0.87px -1.71px / -0.87px -3.95px, vline to 12.80px, curve by 0.87px -8.43px with 0px -4.48px / 0px -6.72px, arc by 3.50px -3.50px of 8.00px cw small, curve by 8.43px -0.87px with 1.71px -0.87px / 3.95px -0.87px, close)}
+.sq22{border-radius:12px;clip-path:shape(from 19.20px 0px, hline to calc(100% - 19.20px), curve by 12.65px 1.31px with 6.72px 0px / 10.08px 0px, arc by 5.24px 5.24px of 12.00px cw small, curve by 1.31px 12.65px with 1.31px 2.57px / 1.31px 5.93px, vline to calc(100% - 19.20px), curve by -1.31px 12.65px with 0px 6.72px / 0px 10.08px, arc by -5.24px 5.24px of 12.00px cw small, curve by -12.65px 1.31px with -2.57px 1.31px / -5.93px 1.31px, hline to 19.20px, curve by -12.65px -1.31px with -6.72px 0px / -10.08px 0px, arc by -5.24px -5.24px of 12.00px cw small, curve by -1.31px -12.65px with -1.31px -2.57px / -1.31px -5.93px, vline to 19.20px, curve by 1.31px -12.65px with 0px -6.72px / 0px -10.08px, arc by 5.24px -5.24px of 12.00px cw small, curve by 12.65px -1.31px with 2.57px -1.31px / 5.93px -1.31px, close)}
+.press{transition:transform 140ms cubic-bezier(0.23,1,0.32,1)}.press:active{transform:scale(0.97)}
+@keyframes appear{from{opacity:0}}.appear{animation:appear 260ms ease backwards}
+@keyframes held{from{transform:translate(5px,3px) rotate(-1.4deg) scale(1.03)}to{transform:none}}.held{animation:held 1.8s cubic-bezier(0.23,1,0.32,1) both}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition-duration:0.01ms !important;transition-delay:0ms !important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; background: {{ ground }}; transition: background-color 360ms ease; color: #1b1b1b; font-family: 'Public Sans', -apple-system, system-ui, sans-serif; overflow: hidden">
+  <sc-if value="{{ waitingImage }}" hint-placeholder-val="{{ false }}"><img src="/_blob/7a765cade0b9a0a8130d4bcb8015469e" alt="" style="position: absolute; left: 93px; top: 238px; width: 204px; height: 290px"></sc-if>
+  <div style="position: absolute; left: 0; right: 0; top: 0; height: 110px; background: #162e51; color: #ffffff; opacity: {{ headShow }}; transition: opacity 360ms ease {{ headWait }}"><div style="position: absolute; left: 60px; right: 60px; top: 60px; height: 42px; display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 20px; line-height: 28px; font-weight: 700"><img src="/_blob/aba264bad77e48e6a7a64f589288b96e" alt="Coat of arms of the United States" style="width: 30px; height: 30px; flex-shrink: 0">U.S. Digital ID</div></div>
+  <canvas ref="{{ attach }}" role="img" aria-label="Your passport" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; pointer-events: none; opacity: {{ canvasShow }}; transition: opacity 280ms ease {{ canvasWait }}"></canvas>
+
+  <sc-if value="{{ isFace }}" hint-placeholder-val="{{ false }}">
+    <div class="appear" style="position: absolute; inset: 0; color: #ffffff">
+      <button onClick="{{ toWelcome }}" aria-label="Close" style="position: absolute; left: 10px; top: 56px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <h1 aria-live="polite" style="position: absolute; left: 0; right: 0; top: 132px; margin: 0; text-align: center; font-size: 28px; line-height: 34px; font-weight: 700">{{ faceTitle }}</h1>
+      <div style="position: absolute; left: 65px; top: 248px; width: 260px; height: 260px; border-radius: 50%; overflow: hidden; background: #18181C">
+        <img src="/_blob/dad8a895e4ac93d800776c38e4c1d161" alt="Camera view of your face" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; filter: brightness(0.86) saturate(0.85) contrast(1.04); transform: {{ sway }}; transition: transform 700ms cubic-bezier(0.77, 0, 0.175, 1)">
+      </div>
+      <div aria-hidden="true" style="position: absolute; left: 195px; top: 378px; width: 0; height: 0">
+        <sc-for list="{{ ticks }}" as="t" hint-placeholder-count="72">
+          <span style="position: absolute; left: -1.5px; top: {{ t.top }}; width: 3px; height: {{ t.len }}; border-radius: 2px; background: {{ t.color }}; transform-origin: 50% 100%; transform: rotate({{ t.deg }}deg) translateY(-146px); transition: height 220ms ease, top 220ms ease, background-color 200ms ease"></span>
+        </sc-for>
+      </div>
+      <div aria-live="polite" style="position: absolute; left: 24px; right: 24px; top: 556px; text-align: center; font-size: 18px; line-height: 24px; font-weight: 700; color: {{ statusColor }}">{{ status }}</div>
+      <div style="position: absolute; left: 24px; right: 24px; top: 596px; text-align: center; font-size: 16px; line-height: 20px; color: #B4B4BC">Stays on this iPhone. Nothing is saved.</div>
+      <sc-if value="{{ faceDone }}" hint-placeholder-val="{{ false }}"><a href="Pin.dc.html" class="sq16 press appear" style="position: absolute; left: 16px; right: 16px; bottom: 92px; height: 54px; background: #005ea2; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #ffffff">Continue</a></sc-if>
+      <a href="FaceFailed.dc.html" style="position: absolute; left: 16px; right: 16px; bottom: 40px; height: 44px; display: flex; align-items: center; justify-content: center; color: #73b3e7; font-size: 16px; font-weight: 700">Having trouble?</a>
+    </div></sc-if>
+  <sc-if value="{{ scanLayer }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: #000000; color: #ffffff; opacity: {{ scanShow }}; pointer-events: {{ scanEvents }}; transition: opacity 620ms ease">
+      <button onClick="{{ toWelcome }}" aria-label="Close" style="position: absolute; left: 10px; top: 56px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <div style="position: absolute; left: 60px; right: 60px; top: 67px; text-align: center; font-size: 18px; font-weight: 700">Scan photo page</div>
+      <div style="position: absolute; left: 24px; top: 260px; width: 342px; height: 241px; border-radius: 14px; background: #18181C"></div>
+      <img class="held" src="/_blob/26073af97f308402480bb857ffe9e391" alt="Your passport photo page in the camera" style="position: absolute; left: 31px; top: 265px; width: 328px; height: 231px; border-radius: 6px; filter: brightness(0.9) saturate(0.92)">
+      <svg aria-hidden="true" width="354" height="253" viewBox="0 0 354 253" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" style="position: absolute; left: 18px; top: 254px"><path d="M2 36V18A16 16 0 0 1 18 2h18M318 2h18a16 16 0 0 1 16 16v18M352 217v18a16 16 0 0 1-16 16h-18M36 251H18A16 16 0 0 1 2 235v-18"></path></svg>
+      <div style="position: absolute; left: 24px; right: 24px; top: 536px; text-align: center; font-size: 16px; line-height: 20px; color: #B4B4BC">Stays on this iPhone. Nothing is saved.</div>
+      <button onClick="{{ capture }}" aria-label="Capture page" class="press" style="position: absolute; left: 159px; bottom: 44px; box-sizing: border-box; width: 72px; height: 72px; padding: 0; border: 4px solid #ffffff; border-radius: 50%; background: transparent; display: flex; align-items: center; justify-content: center"><span style="display: block; width: 56px; height: 56px; border-radius: 50%; background: #ffffff"></span></button>
+    </div></sc-if>
+  <sc-if value="{{ flying }}" hint-placeholder-val="{{ false }}"><img src="/_blob/26073af97f308402480bb857ffe9e391" alt="" style="position: absolute; left: {{ flyLeft }}; top: {{ flyTop }}; width: {{ flyWidth }}; height: {{ flyHeight }}; border-radius: {{ flyRadius }}; opacity: {{ flyShow }}; transition: left 900ms cubic-bezier(0.65, 0, 0.35, 1), top 900ms cubic-bezier(0.65, 0, 0.35, 1), width 900ms cubic-bezier(0.65, 0, 0.35, 1), height 900ms cubic-bezier(0.65, 0, 0.35, 1), opacity 320ms ease 880ms"></sc-if>
+
+  <h1 aria-live="polite" style="position: absolute; left: 32px; right: 32px; top: 134px; margin: 0; text-align: center; font-size: 28px; line-height: 34px; font-weight: 700; text-wrap: balance; pointer-events: none; opacity: {{ titleShow }}; transition: opacity 420ms ease">{{ title }}</h1>
+
+  <sc-if value="{{ isWelcome }}" hint-placeholder-val="{{ false }}"><button onClick="{{ toScan }}" class="sq16 press" style="position: absolute; left: 16px; right: 16px; bottom: 72px; height: 54px; border: 0; background: #005ea2; color: #ffffff; font-size: 18px; font-weight: 700">Add passport</button><div style="position: absolute; left: 16px; right: 16px; bottom: 40px; text-align: center; font-size: 16px; line-height: 20px; color: #565c65">Shared only when you approve</div></sc-if>
+  <sc-if value="{{ closable }}" hint-placeholder-val="{{ false }}"><button onClick="{{ toWelcome }}" aria-label="Close" style="position: absolute; left: 10px; top: 58px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if>
+  <sc-if value="{{ isChip }}" hint-placeholder-val="{{ false }}"><a href="ChipFailed.dc.html" style="position: absolute; left: 16px; right: 16px; bottom: 40px; height: 44px; display: flex; align-items: center; justify-content: center; color: #005ea2; font-size: 16px; font-weight: 700">Having trouble?</a></sc-if>
+  <sc-if value="{{ waiting }}" hint-placeholder-val="{{ false }}"><button onClick="{{ next }}" class="sq16 press" style="position: absolute; left: 16px; right: 16px; bottom: 92px; height: 54px; border: 0; background: #005ea2; color: #ffffff; font-size: 18px; font-weight: 700">Continue</button></sc-if>
+
+  <div style="position: absolute; left: 0; top: 0; width: 390px; pointer-events: none; color: {{ ink }}"><div aria-hidden="true" style="position: relative; height: 54px; flex-shrink: 0">
+    <div style="position: absolute; left: 36px; top: 17px; font-size: 18px; line-height: 22px; font-family: -apple-system, system-ui, sans-serif; font-weight: 600">9:41</div>
+    <div style="position: absolute; left: 134px; top: 11px; width: 122px; height: 35px; border-radius: 18px; background: #000000"></div>
+    <svg width="70" height="14" viewBox="0 0 70 14" fill="{{ ink }}" style="position: absolute; right: 28px; top: 21px"><path d="M0 9h3v4H0zM5 6.5h3V13H5zM10 4h3v9h-3zM15 1h3v12h-3zM31 13l-2.600-3.100a4 4 0 0 1 5.200 0zM25.500 6.600a8.500 8.500 0 0 1 11 0l-1.700 2a6 6 0 0 0-7.600 0zM22.500 3a13 13 0 0 1 17 0l-1.600 2a10.500 10.500 0 0 0-13.800 0z"></path><rect x="43.500" y="1.500" width="22" height="11" rx="3.500" fill="none" stroke="{{ ink }}" opacity="0.45"></rect><rect x="45.500" y="3.500" width="18" height="7" rx="2"></rect><path d="M67 5v4a2.200 2.200 0 0 0 0-4z" opacity="0.5"></path></svg>
+  </div></div>
+  <div aria-hidden="true" style="position: absolute; left: 128px; bottom: 8px; width: 134px; height: 5px; border-radius: 3px; background: {{ foot }}"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const POSE = {
+  hero: { t: 0, yaw: -0.4, pitch: 0.09, pan: 16, dist: 700 },
+  open: { t: 1, yaw: 0, pitch: -0.06, pan: -46.5, dist: 600 },
+  chip: { t: 0, yaw: -0.2, pitch: -0.2, pan: 28, dist: 800 }
+};
+const PHONE = {
+  away: { x: 150, y: -190, z: 190, rx: -0.1, ry: -1.1, rz: 0.7 },
+  hold: { x: 18, y: -44, z: 38, rx: -0.2, ry: -0.12, rz: -0.13 },
+  fill: (dist) => ({ x: 0, y: 0, z: dist - 289 - 4.17, rx: 0, ry: 0, rz: 0 })
+};
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const inOut = (v) => v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
+const outQuint = (v) => 1 - Math.pow(1 - v, 5);
+// Face ID style enrolment: four sectors of the ring, angles clockwise from the top
+const SECTORS = [
+  { name: 'Left', from: 225, prompt: 'Look left', dx: -12, dy: 0 },
+  { name: 'Bottom', from: 135, prompt: 'Look down', dx: 0, dy: 10 },
+  { name: 'Top', from: 315, prompt: 'Look up', dx: 0, dy: -10 },
+  { name: 'Right', from: 45, prompt: 'Look right', dx: 12, dy: 0 }
+];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const start = 'reveal';
+    this.step = start;
+    // opened on its own, a step waits for you; reached through the flow, it carries on
+    this.auto = false;
+    this.skip = start === 'reveal' ? 1.2 : 0;
+    this.began = 0;
+    this.calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.from = { book: Object.assign({}, start === 'chip' ? POSE.open : POSE.hero), phone: Object.assign({}, PHONE.away) };
+    this.now = this.from;
+    this.timers = [];
+    this.state = { step: start, ready: false, saved: false, waiting: false, fly: null, n: 0, sec: 0, fill: 0, note: '' };
+    this.attach = (el) => { if (el && el !== this.el) { this.el = el; this.start(el); } };
+  }
+  componentDidMount() { if (this.step === 'face') this.scanFace(); }
+  componentWillUnmount() { cancelAnimationFrame(this.frame); this.clear(); }
+  clear() { this.timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); this.timers = []; }
+  later(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
+
+  go(step) {
+    this.clear();
+    this.from = { book: Object.assign({}, this.now.book), phone: Object.assign({}, this.now.phone) };
+    if (step === 'welcome') { this.from.book = Object.assign({}, POSE.hero); this.auto = false; }
+    if (step === 'chip') this.from.book.yaw -= Math.round(this.from.book.yaw / (Math.PI * 2)) * Math.PI * 2;
+    this.step = step;
+    this.skip = 0;
+    this.began = 0;
+    this.drawn = '';
+    this.setState({ step, saved: false, waiting: false, fly: null, night: false, n: 0, sec: 0, fill: 0, note: '' });
+    if (step === 'face') this.scanFace();
+    if (step === 'zoom') this.later(850, () => this.setState({ night: true }));
+  }
+  // the end of a step: carry on in the flow, or wait with a button
+  rest(next) {
+    if (this.auto && !this.calm) { this.go(next); return; }
+    if (!this.state.waiting) this.setState({ waiting: true });
+  }
+  phase(name) { if (!this.state[name]) this.setState({ [name]: true }); }
+
+  capture() {
+    this.auto = true;
+    if (this.calm || !this.pageRect) { this.go('reveal'); return; }
+    this.go('reveal');
+    this.setState({ fly: 'from' });
+    this.later(40, () => this.setState({ fly: 'to' }));
+    this.later(1250, () => this.setState({ fly: null }));
+  }
+  scanFace() {
+    this.setState({ sec: 0, fill: 0, note: '' });
+    const by = this.calm ? 18 : 1;
+    const run = () => {
+      this.timers.push(setInterval(() => {
+        const { sec, fill } = this.state;
+        if (fill < 18) { this.setState({ fill: Math.min(18, fill + by) }); return; }
+        this.clear();
+        this.setState({ note: SECTORS[sec].name + ' sector complete' });
+        this.later(900, () => {
+          if (sec + 1 >= SECTORS.length) this.setState({ sec: SECTORS.length, note: '' });
+          else { this.setState({ sec: sec + 1, fill: 0, note: '' }); run(); }
+        });
+      }, 55));
+    };
+    run();
+  }
+
+  // iPhone 16 Pro proportions, millimetres: 71.5 x 149.6 x 8.25, screen 66.6 x 144.1.
+  // 5 titanium, 6 black glass, 7 screen, 8 island, 9 back glass, 10 lens.
+  phone() {
+    const g = { meshes: {} };
+    const mesh = (m) => g.meshes[m] || (g.meshes[m] = { pos: [], nrm: [], uv: [], idx: [] });
+    const vert = (m, p, n, uv) => { const s = mesh(m); s.pos.push(...p); s.nrm.push(...n); s.uv.push(...(uv || [0, 0])); return s.pos.length / 3 - 1; };
+    const outline = (w, h, r) => {
+      const pts = [];
+      for (const [cx, cy, from] of [[-w / 2 + r, -h / 2 + r, 180], [w / 2 - r, -h / 2 + r, 270], [w / 2 - r, h / 2 - r, 0], [-w / 2 + r, h / 2 - r, 90]]) {
+        for (let i = 0; i <= 20; i++) {
+          const a = (from + (i / 20) * 90) * Math.PI / 180;
+          pts.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a), nx: Math.cos(a), ny: Math.sin(a) });
+        }
+      }
+      return pts;
+    };
+    const loft = (m, pts, profile, ox, oy) => {
+      for (let k = 0; k < profile.length - 1; k++) {
+        const [i0, z0, r0, n0] = profile[k], [i1, z1, r1, n1] = profile[k + 1];
+        pts.forEach((p, i) => {
+          const q = pts[(i + 1) % pts.length];
+          const at = (s, inset, z, nr, nz) => vert(m, [s.x - s.nx * inset + (ox || 0), s.y - s.ny * inset + (oy || 0), z], [s.nx * nr, s.ny * nr, nz]);
+          const a = at(p, i0, z0, r0, n0), b = at(q, i0, z0, r0, n0), c = at(q, i1, z1, r1, n1), d = at(p, i1, z1, r1, n1);
+          mesh(m).idx.push(a, b, c, a, c, d);
+        });
+      }
+    };
+    const cap = (m, pts, inset, z, nz, ox, oy, uv) => {
+      const place = (x, y) => vert(m, [x + (ox || 0), y + (oy || 0), z], [0, 0, nz], uv && uv(x, y));
+      const centre = place(0, 0);
+      const ring = pts.map((p) => place(p.x - p.nx * inset, p.y - p.ny * inset));
+      ring.forEach((v, i) => mesh(m).idx.push(centre, v, ring[(i + 1) % ring.length]));
+    };
+    const body = outline(71.5, 149.6, 12);
+    loft(5, body, [[1.1, -4.12, 0, -1], [0.45, -3.95, 0.55, -0.83], [0.1, -3.45, 0.93, -0.37], [0, -2.8, 1, 0], [0, 2.8, 1, 0], [0.1, 3.45, 0.93, 0.37], [0.45, 3.95, 0.55, 0.83], [1.1, 4.12, 0, 1]]);
+    cap(6, body, 1.1, 4.12, 1);
+    cap(9, body, 1.1, -4.12, -1);
+    cap(7, outline(66.6, 144.1, 9.8), 0, 4.17, 1, 0, 0, (x, y) => [(x + 33.3) / 66.6, (72.05 - y) / 144.1]);
+    cap(8, outline(21.4, 6.3, 3.14), 0, 4.22, 1, 0, 66.9);
+    // buttons on the frame
+    for (const [x, y, h] of [[-36, 44, 8], [-36, 27, 13], [-36, 11, 13], [36, 26, 19]]) {
+      const b = outline(1.5, h, 0.7);
+      loft(5, b, [[0, -1.7, 1, 0], [0, 1.7, 1, 0]], x, y);
+      cap(5, b, 0, 1.7, 1, x, y);
+    }
+    // camera plateau and three lenses
+    const bump = outline(36, 38, 10);
+    loft(9, bump, [[0, -4.1, 1, 0], [0, -5.4, 1, 0], [0.6, -5.9, 0.7, -0.7], [1.2, -6, 0, -1]], 13.5, 51);
+    cap(9, bump, 1.2, -6, -1, 13.5, 51);
+    for (const [x, y] of [[22, 60], [22, 42], [6, 51]]) {
+      const lens = outline(15, 15, 7.49);
+      loft(5, lens, [[0, -6, 1, 0], [0, -7.2, 1, 0], [0.7, -7.5, 0, -1], [1.6, -7.5, 0, -1]], x, y);
+      cap(10, lens, 1.6, -7.45, -1, x, y);
+    }
+    return g;
+  }
+  // Millimetres. 0 printed cover, 1 cloth, 2 page edges, 3 signature page, 4 photo page.
+  geometry() {
+    const W = 88, H = 125, T = 6.6, C = 0.9, R = 4, r = 0.5, BULGE = 1.7;
+    const group = () => ({ meshes: {} });
+    const mesh = (g, m) => g.meshes[m] || (g.meshes[m] = { pos: [], nrm: [], uv: [], idx: [] });
+    const vert = (g, m, p, n, uv) => { const s = mesh(g, m); s.pos.push(...p); s.nrm.push(...n); s.uv.push(...uv); return s.pos.length / 3 - 1; };
+    const tri = (g, m, a, b, c) => mesh(g, m).idx.push(a, b, c);
+    const outline = (x0, x1, y0, y1, rl, rr) => {
+      const pts = [];
+      for (const [cx, cy, rad, from] of [[x0 + rl, y0 + rl, rl, 180], [x1 - rr, y0 + rr, rr, 270], [x1 - rr, y1 - rr, rr, 0], [x0 + rl, y1 - rl, rl, 90]]) {
+        for (let i = 0; i <= 12; i++) {
+          const a = (from + (i / 12) * 90) * Math.PI / 180;
+          pts.push({ x: cx + rad * Math.cos(a), y: cy + rad * Math.sin(a), nx: Math.cos(a), ny: Math.sin(a) });
+        }
+      }
+      return pts;
+    };
+    const slab = (g, pts, z0, z1, top, bottom, side) => {
+      for (const [face, z, nz] of [[top, z1, 1], [bottom, z0, -1]]) {
+        const centre = vert(g, face.m, [0, 0, z], [0, 0, nz], face.uv(0, 0));
+        const ring = pts.map((p) => vert(g, face.m, [p.x, p.y, z], [0, 0, nz], face.uv(p.x, p.y)));
+        ring.forEach((v, i) => { const w = ring[(i + 1) % ring.length]; nz > 0 ? tri(g, face.m, centre, v, w) : tri(g, face.m, centre, w, v); });
+      }
+      pts.forEach((p, i) => {
+        const q = pts[(i + 1) % pts.length];
+        const a = vert(g, side, [p.x, p.y, z0], [p.nx, p.ny, 0], [0, 0]);
+        const b = vert(g, side, [q.x, q.y, z0], [q.nx, q.ny, 0], [0, 0]);
+        const c = vert(g, side, [q.x, q.y, z1], [q.nx, q.ny, 0], [0, 1]);
+        const d = vert(g, side, [p.x, p.y, z1], [p.nx, p.ny, 0], [0, 1]);
+        tri(g, side, a, b, c); tri(g, side, a, c, d);
+      });
+    };
+    const plain = (m) => ({ m, uv: () => [0, 0] });
+    const cover = outline(-W / 2, W / 2, -H / 2, H / 2, r, R);
+    const front = group(), body = group(), spine = group();
+    slab(front, cover, T / 2 - C, T / 2,
+      { m: 0, uv: (x, y) => [(x + W / 2) / W, (H / 2 - y) / H] },
+      { m: 3, uv: (x, y) => [(y + H / 2) / H, (W / 2 - x) / W] }, 1);
+    slab(body, cover, -T / 2, -T / 2 + C, plain(1), plain(1), 1);
+    const px0 = -W / 2 + 0.2, px1 = W / 2 - 1.1, py = H / 2 - 1.1;
+    slab(body, outline(px0, px1, -py, py, 0.2, R - 1), -T / 2 + C, T / 2 - C,
+      { m: 4, uv: (x, y) => [(y + py) / (py * 2), (x - px0) / (px1 - px0)] }, plain(2), 2);
+    const N = 18, x0 = -W / 2 + r;
+    const arc = [];
+    for (let i = 0; i <= N; i++) {
+      const t = (i / N) * Math.PI;
+      const nx = -Math.sin(t) / BULGE, nz = Math.cos(t) / (T / 2), len = Math.hypot(nx, nz);
+      arc.push({ x: x0 - (BULGE + r) * Math.sin(t), z: (T / 2) * Math.cos(t), nx: nx / len, nz: nz / len });
+    }
+    for (let i = 0; i < N; i++) {
+      const p = arc[i], q = arc[i + 1];
+      const a = vert(spine, 1, [p.x, -H / 2, p.z], [p.nx, 0, p.nz], [0, 0]);
+      const b = vert(spine, 1, [q.x, -H / 2, q.z], [q.nx, 0, q.nz], [0, 0]);
+      const c = vert(spine, 1, [q.x, H / 2, q.z], [q.nx, 0, q.nz], [0, 0]);
+      const d = vert(spine, 1, [p.x, H / 2, p.z], [p.nx, 0, p.nz], [0, 0]);
+      tri(spine, 1, a, c, b); tri(spine, 1, a, d, c);
+      for (const [y, ny] of [[H / 2, 1], [-H / 2, -1]]) {
+        const o = vert(spine, 1, [x0, y, 0], [0, ny, 0], [0, 0]);
+        const e = vert(spine, 1, [p.x, y, p.z], [0, ny, 0], [0, 0]);
+        const f = vert(spine, 1, [q.x, y, q.z], [0, ny, 0], [0, 0]);
+        ny > 0 ? tri(spine, 1, o, f, e) : tri(spine, 1, o, e, f);
+      }
+    }
+    return { front, body, spine, W, T, C };
+  }
+
+  start(canvas) {
+    const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true });
+    if (!gl) return;
+    const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\nprecision highp sampler2DShadow;\n' + src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
+    const link = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, compile(gl.VERTEX_SHADER, vs)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p)); return p; };
+
+    const VS = `
+      layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm; layout(location=2) in vec2 aUv;
+      uniform mat4 uModel, uView, uLight;
+      out vec3 vW, vO, vN; out vec2 vUv; out vec4 vL;
+      void main(){ vec4 w = uModel * vec4(aPos,1.0); vW = w.xyz; vO = aPos; vN = aNrm; vUv = aUv; vL = uLight * w; gl_Position = uView * w; }`;
+
+    const SHADOW = `
+      uniform sampler2DShadow uShadow;
+      float lit(vec4 L, float radius, float bias){
+        vec3 p = L.xyz / L.w * 0.5 + 0.5;
+        if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0 || p.z > 1.0) return 1.0;
+        float sum = 0.0;
+        float spin = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.28318;
+        for (int i = 0; i < 40; i++) {
+          float a = float(i) * 2.39996 + spin; float r = sqrt((float(i) + 0.5) / 40.0) * radius;
+          sum += texture(uShadow, vec3(p.xy + vec2(cos(a), sin(a)) * r, p.z - bias));
+        }
+        return sum / 40.0;
+      }`;
+
+    const FS = SHADOW + `
+      in vec3 vW, vO, vN; in vec2 vUv; in vec4 vL;
+      uniform mat4 uModel; uniform int uMat; uniform float uDist, uOpen;
+      uniform sampler2D uCover, uSign, uPhoto, uGrain, uScreen; uniform float uGlare;
+      out vec4 color;
+      vec3 toLinear(vec3 c){ return pow(c, vec3(2.2)); }
+      float foilAt(vec2 uv){ vec3 c = texture(uCover, uv).rgb; return smoothstep(0.04, 0.24, c.r - c.b); }
+      vec3 perturb(vec3 N, vec2 uv, vec3 t){
+        vec3 dp1 = dFdx(vW), dp2 = dFdy(vW); vec2 du1 = dFdx(uv), du2 = dFdy(uv);
+        vec3 a = cross(dp2, N), b = cross(N, dp1);
+        vec3 T = a * du1.x + b * du2.x, B = a * du1.y + b * du2.y;
+        float s = inversesqrt(max(max(dot(T,T), dot(B,B)), 1e-12));
+        return normalize(mat3(T * s, B * s, N) * t);
+      }
+      // a studio: soft ceiling-to-floor gradient with three softboxes
+      float box(vec3 R, vec3 c, float size, float rough){
+        float a = acos(clamp(dot(R, normalize(c)), -1.0, 1.0));
+        return 1.0 - smoothstep(size * (1.0 - 0.5 * rough) - 0.04, size + rough * 0.9 + 0.04, a);
+      }
+      vec3 studio(vec3 R, float rough){
+        vec3 sky = mix(vec3(0.07,0.065,0.062), vec3(0.50,0.53,0.58), smoothstep(-0.6, 0.9, R.y));
+        sky += vec3(1.0,0.96,0.9) * 3.2 * box(R, vec3(-0.66,0.42,0.62), 0.5, rough);
+        sky += vec3(0.8,0.87,1.0) * 1.5 * box(R, vec3(0.9,0.1,0.42), 0.22, rough);
+        sky += vec3(1.0,0.98,0.95) * 0.75 * box(R, vec3(0.05,0.28,1.0), 0.36, rough);
+        return sky;
+      }
+      float ggx(float NoH, float a){ float a2 = a * a; float d = NoH * NoH * (a2 - 1.0) + 1.0; return a2 / (3.14159 * d * d); }
+      vec3 neutral(vec3 c){
+        float x = min(c.r, min(c.g, c.b)); c -= x < 0.08 ? x - 6.25 * x * x : 0.04;
+        float peak = max(c.r, max(c.g, c.b)); if (peak < 0.76) return c;
+        float np = 1.0 - 0.0576 / (peak - 0.52); c *= np / peak;
+        return mix(c, vec3(np), 1.0 - 1.0 / (0.15 * (peak - np) + 1.0));
+      }
+      void main(){
+        if (uMat == 7) {
+          // the screen gives its own light, so its colours match the app exactly
+          vec3 n = normalize(mat3(uModel) * vec3(0.0, 0.0, 1.0));
+          vec3 r = reflect(-normalize(vec3(0.0, 0.0, uDist) - vW), n);
+          color = vec4(texture(uScreen, vUv).rgb + studio(r, 0.06) * 0.045 * uGlare, 1.0);
+          return;
+        }
+        vec3 nObj = normalize(vN);
+        float ao = 1.0;
+        if (uMat == 3 || uMat == 4) {
+          float d = vO.x + 43.5;
+          // paper is never quite flat
+          vec2 cockle = vec2(sin(vO.y * 0.083 + vO.x * 0.11) + 0.5 * sin(vO.y * 0.23 - vO.x * 0.05), sin(vO.x * 0.097 - vO.y * 0.06)) * 0.028;
+          nObj = normalize(nObj - vec3(0.5 * exp(-d / 4.5) * uOpen, 0.0, 0.0) + vec3(cockle, 0.0));
+          ao = mix(0.5, 1.0, smoothstep(0.0, 10.0, d));
+        }
+        vec3 N = normalize(mat3(uModel) * nObj);
+        vec3 V = normalize(vec3(0.0, 0.0, uDist) - vW);
+        vec3 albedo; float rough, metal = 0.0, coat = 0.0;
+        if (uMat == 0 || uMat == 1) {
+          vec2 gUv = (vO.xy + vO.z * vec2(0.6, 0.4)) / 11.0;
+          vec3 g = texture(uGrain, gUv).xyz * 2.0 - 1.0;
+          vec3 base = uMat == 0 ? texture(uCover, vUv).rgb : vec3(0.106,0.149,0.278);
+          if (uMat == 0) metal = foilAt(vUv);
+          N = perturb(N, gUv, normalize(vec3(g.xy * mix(0.75, 0.22, metal), 1.0)));
+          if (uMat == 0) {
+            vec2 e = vec2(1.6 / 1056.0, 1.6 / 1500.0);
+            vec2 slope = vec2(foilAt(vUv + vec2(e.x,0.0)) - foilAt(vUv - vec2(e.x,0.0)), foilAt(vUv + vec2(0.0,e.y)) - foilAt(vUv - vec2(0.0,e.y)));
+            N = perturb(N, vUv, normalize(vec3(slope * 0.55, 1.0)));
+          }
+          albedo = mix(toLinear(base) * (1.0 + g.x * 0.18), vec3(0.86,0.62,0.27), metal);
+          rough = mix(0.58, 0.30, metal);
+        } else if (uMat == 2) {
+          float leaf = sin(vO.z * 19.0) * 0.5 + 0.5;
+          albedo = toLinear(vec3(0.90,0.89,0.91)) * mix(0.72, 1.0, leaf);
+          ao = mix(0.62, 1.0, smoothstep(0.0, 1.1, 2.4 - abs(vO.z)));
+          rough = 0.85;
+        } else if (uMat <= 4) {
+          vec3 base = uMat == 3 ? texture(uSign, vUv, -0.6).rgb : texture(uPhoto, vUv, -0.6).rgb;
+          albedo = toLinear(base);
+          rough = uMat == 4 ? 0.55 : 0.82;
+          vec2 pUv = vO.xy / 17.0;
+          vec3 tooth = texture(uGrain, pUv).xyz * 2.0 - 1.0;
+          N = perturb(N, pUv, normalize(vec3(tooth.xy * (uMat == 4 ? 0.07 : 0.2), 1.0)));
+          coat = uMat == 4 ? 1.0 : 0.0;
+        } else if (uMat == 5) { albedo = vec3(0.30, 0.285, 0.265); metal = 1.0; rough = 0.34; }
+        else if (uMat == 6) { albedo = vec3(0.003); rough = 0.07; }
+        else if (uMat == 8) { albedo = vec3(0.001); rough = 0.16; }
+        else if (uMat == 9) { albedo = vec3(0.34, 0.32, 0.30); rough = 0.46; }
+        else { albedo = vec3(0.004, 0.006, 0.012); rough = 0.04; }
+        float NoV = max(dot(N, V), 0.001);
+        vec3 F0 = mix(vec3(0.04), albedo, metal);
+        vec3 L = normalize(vec3(-0.36, 0.52, 0.78));
+        float shade = lit(vL, 0.004, 0.0022 + 0.004 * (1.0 - max(dot(normalize(mat3(uModel) * normalize(vN)), L), 0.0)));
+        float NoL = max(dot(N, L), 0.0);
+        vec3 H = normalize(L + V);
+        float a = rough * rough;
+        vec3 F = F0 + (1.0 - F0) * pow(1.0 - max(dot(V, H), 0.0), 5.0);
+        vec3 spec = ggx(max(dot(N, H), 0.0), a) * F / (4.0 * max(NoL * (1.0 - a) + a, NoV * (1.0 - a) + a) + 0.001);
+        vec3 diffuse = albedo * (1.0 - metal);
+        vec3 key = vec3(1.0, 0.955, 0.89) * 1.45;
+        vec3 c = (diffuse + spec * 3.14159 * (uMat < 2 ? mix(0.22, 1.0, metal) : 1.0)) * key * NoL * shade;
+        c += diffuse * vec3(0.55,0.66,0.9) * 0.32 * max(dot(N, normalize(vec3(0.85,0.05,0.4))), 0.0);
+        c += diffuse * mix(vec3(0.30,0.28,0.27), vec3(0.62,0.66,0.74), N.y * 0.5 + 0.5) * 0.82 * mix(0.8, 1.0, shade);
+        vec4 q = rough * vec4(-1.0,-0.0275,-0.572,0.022) + vec4(1.0,0.0425,1.04,-0.04);
+        float k = min(q.x * q.x, exp2(-9.28 * NoV)) * q.x + q.y;
+        vec2 AB = vec2(-1.04, 1.04) * k + q.zw;
+        vec3 R = reflect(-V, N);
+        c += studio(R, rough) * (F0 * AB.x + AB.y) * mix(0.75, 1.0, shade) * (uMat < 2 ? mix(0.34, 1.0, metal) : 1.0);
+        if (uMat == 1 || (uMat == 0 && metal < 0.5)) c += vec3(0.045,0.065,0.13) * pow(1.0 - NoV, 3.0);
+        if (coat > 0.0) {
+          // the laminate over the photo page catches the softboxes
+          float fresnel = 0.04 + 0.96 * pow(1.0 - NoV, 5.0);
+          c = c * (1.0 - fresnel) + studio(R, 0.12) * fresnel * 0.9;
+        }
+        c *= ao;
+        if (uMat >= 2 && uMat <= 4) c *= 0.68;
+        c = neutral(c * 1.04);
+        color = vec4(pow(c, vec3(1.0 / 2.2)), 1.0);
+      }`;
+
+    const BACK_VS = `
+      uniform mat4 uView, uLight; out vec4 vL; out vec2 vP;
+      void main(){ vec2 p = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0) * 320.0; vec4 w = vec4(p, -42.0, 1.0); vL = uLight * w; vP = p; gl_Position = uView * w; }`;
+    const BACK_FS = SHADOW + `
+      in vec4 vL; in vec2 vP; out vec4 color;
+      void main(){ float s = (1.0 - lit(vL, 0.09, 0.002)) * 0.14 * (1.0 - smoothstep(110.0, 200.0, length(vP))); color = vec4(vec3(0.07,0.09,0.17) * s, s); }`;
+    const DEPTH_VS = `layout(location=0) in vec3 aPos; uniform mat4 uModel, uLight; void main(){ gl_Position = uLight * uModel * vec4(aPos,1.0); }`;
+    const DEPTH_FS = `void main(){}`;
+
+    const main = link(VS, FS), back = link(BACK_VS, BACK_FS), depth = link(DEPTH_VS, DEPTH_FS);
+    const loc = (p, n) => gl.getUniformLocation(p, n);
+
+    const geo = this.geometry();
+    const upload = (group) => Object.keys(group.meshes).map((m) => {
+      const s = group.meshes[m];
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      [[s.pos, 3], [s.nrm, 3], [s.uv, 2]].forEach(([data, size], i) => {
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(i);
+        gl.vertexAttribPointer(i, size, gl.FLOAT, false, 0, 0);
+      });
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(s.idx), gl.STATIC_DRAW);
+      return { vao, count: s.idx.length, mat: Number(m) };
+    });
+    const parts = { front: upload(geo.front), body: upload(geo.body), spine: upload(geo.spine), phone: upload(this.phone()) };
+    const empty = gl.createVertexArray();
+
+    const SIZE = 2048;
+    const shadowTex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE4);
+    gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SIZE, SIZE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+    const fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadowTex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+    const texture = (unit, source, repeat) => {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+    };
+    // cloth grain, made here as a tileable normal map
+    const G = 256, height = new Float32Array(G * G), grain = new Uint8Array(G * G * 4);
+    let seed = 11;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < G * G; i++) height[i] = random();
+    const at = (x, y) => height[((y + G) % G) * G + ((x + G) % G)];
+    const soft = (x, y) => (at(x, y) * 2 + at(x + 1, y) + at(x - 1, y) + at(x, y + 1) + at(x, y - 1)) / 6 + (((x >> 1) + (y >> 1)) % 2) * 0.12;
+    for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
+      const nx = (soft(x - 1, y) - soft(x + 1, y)) * 1.5, ny = (soft(x, y - 1) - soft(x, y + 1)) * 1.5, len = Math.hypot(nx, ny, 1), o = (y * G + x) * 4;
+      grain[o] = (nx / len * 0.5 + 0.5) * 255; grain[o + 1] = (ny / len * 0.5 + 0.5) * 255; grain[o + 2] = (1 / len * 0.5 + 0.5) * 255; grain[o + 3] = 255;
+    }
+    texture(3, new ImageData(new Uint8ClampedArray(grain.buffer), G, G), true);
+
+    const mul = (a, b) => { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
+    const move = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
+    const rx = (a) => [1, 0, 0, 0, 0, Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1];
+    const ry = (a) => [Math.cos(a), 0, -Math.sin(a), 0, 0, 1, 0, 0, Math.sin(a), 0, Math.cos(a), 0, 0, 0, 0, 1];
+    const rz = (a) => [Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+    const squash = (k) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, k, 0, 0, 0, 0, 1];
+
+
+    // ---------- the phone, its screen, and the reading rings ----------
+    const RING_VS = `
+      uniform mat4 uModel, uView; out vec2 vP;
+      void main(){ vec2 c[6] = vec2[6](vec2(-1,-1), vec2(1,-1), vec2(1,1), vec2(-1,-1), vec2(1,1), vec2(-1,1));
+        vec2 q = c[gl_VertexID] * vec2(43.0, 61.0); vP = q; gl_Position = uView * uModel * vec4(q, 3.5, 1.0); }`;
+    const RING_FS = `
+      in vec2 vP; uniform float uTime, uPower; out vec4 color;
+      void main(){ float d = length(vP - vec2(8.0, -14.0)), a = 0.0;
+        for (int i = 0; i < 3; i++) { float ph = fract(uTime * 0.7 + float(i) / 3.0); a += (1.0 - smoothstep(0.0, 1.5, abs(d - 10.0 - ph * 52.0))) * (1.0 - ph); }
+        a = clamp(a, 0.0, 1.0) * uPower; color = vec4(vec3(0.45, 0.67, 1.0) * a, a); }`;
+    const ring = link(RING_VS, RING_FS);
+
+    const pad = document.createElement('canvas');
+    pad.width = 780; pad.height = 1688;
+    const ink = pad.getContext('2d');
+    texture(5, pad, false);
+    let face = null, painted = '';
+    const paint = (read, done, toFace) => {
+      const key = [read.toFixed(2), done.toFixed(2), toFace.toFixed(2), !!face].join();
+      if (key === painted) return;
+      painted = key;
+      ink.setTransform(2, 0, 0, 2, 0, 0);
+      ink.fillStyle = '#000';
+      ink.fillRect(0, 0, 390, 844);
+      ink.lineCap = 'round';
+      ink.lineJoin = 'round';
+      ink.fillStyle = '#fff';
+      ink.font = '700 17px "Public Sans", system-ui, sans-serif';
+      ink.textAlign = 'center';
+      ink.textBaseline = 'middle';
+      ink.globalAlpha = 1 - toFace;
+      ink.fillText('9:41', 53, 29);
+      ink.fillRect(322, 24, 24, 12);
+      ink.globalAlpha = 1;
+      if (toFace < 1) {
+        ink.globalAlpha = 1 - toFace;
+        ink.lineWidth = 18;
+        ink.strokeStyle = '#26262C';
+        ink.beginPath(); ink.arc(195, 422, 118, 0, Math.PI * 2); ink.stroke();
+        ink.strokeStyle = done > 0 ? '#34C07A' : '#73b3e7';
+        ink.beginPath(); ink.arc(195, 422, 118, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.001, read)); ink.stroke();
+        if (done > 0) {
+          ink.lineWidth = 22;
+          ink.beginPath(); ink.moveTo(142, 424); ink.lineTo(180, 462); ink.lineTo(180 + 74 * done, 462 - 78 * done); ink.stroke();
+        } else {
+          ink.strokeStyle = '#fff';
+          ink.lineWidth = 12;
+          for (const r of [24, 52, 80]) { ink.beginPath(); ink.arc(150, 422, r, -0.75, 0.75); ink.stroke(); }
+        }
+      }
+      if (toFace > 0 && face) {
+        // drawn to land exactly on the face scan screen that follows
+        ink.globalAlpha = toFace;
+        ink.fillStyle = '#fff';
+        ink.font = '700 28px "Public Sans", system-ui, sans-serif';
+        ink.fillText('Turn your head slowly', 195, 149);
+        ink.save();
+        ink.beginPath(); ink.arc(195, 378, 130, 0, Math.PI * 2); ink.clip();
+        const k = Math.max(260 / face.width, 260 / face.height);
+        const w = face.width * k, h = face.height * k;
+        ink.translate(183, 378);
+        ink.scale(-1.16, 1.16);
+        ink.filter = 'brightness(0.86) saturate(0.85) contrast(1.04)';
+        ink.drawImage(face, -w * 0.5, -130 + (260 - h) * 0.42, w, h);
+        ink.restore();
+        ink.lineWidth = 3;
+        for (let n = 0; n < 72; n++) {
+          const deg = n * 5 + 2.5, a = (deg - 90) * Math.PI / 180, lit = (deg - 225 + 360) % 360 < 90;
+          ink.strokeStyle = lit ? '#ffffff' : '#4A4A52';
+          const r = 146 + (lit ? 20 : 10);
+          ink.beginPath(); ink.moveTo(195 + 146 * Math.cos(a), 378 + 146 * Math.sin(a)); ink.lineTo(195 + r * Math.cos(a), 378 + r * Math.sin(a)); ink.stroke();
+        }
+      }
+      ink.globalAlpha = 1;
+      gl.activeTexture(gl.TEXTURE5);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, pad);
+      gl.generateMipmap(gl.TEXTURE_2D);
+    };
+
+    // ---------- camera and light ----------
+    const L = [-0.36, 0.52, 0.78].map((v) => v / Math.hypot(0.36, 0.52, 0.78));
+    const side = (() => { const v = [L[2], 0, -L[0]]; const n = Math.hypot(...v); return v.map((c) => c / n); })();
+    const up = [L[1] * side[2] - L[2] * side[1], L[2] * side[0] - L[0] * side[2], L[0] * side[1] - L[1] * side[0]];
+    const E = 150;
+    const light = [side[0] / E, up[0] / E, -L[0] / 300, 0, side[1] / E, up[1] / E, -L[1] / 300, 0, side[2] / E, up[2] / E, -L[2] / 300, 0, 0, 0, 0, 1];
+    canvas.width = 780;
+    canvas.height = 1688;
+    const f = 1 / Math.tan(14 * Math.PI / 180), aspect = 390 / 844, near = 40, far = 1600;
+    const view = (dist) => [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far) + dist * (far + near) / (far - near), dist];
+    const rootOf = (p) => mul(move(0, p.pan, 0), mul(rx(p.pitch), mul(ry(p.yaw), rz(-Math.PI / 2 * inOut(clamp(p.t / 0.62))))));
+
+    // where the printed photo page of the open book sits on screen
+    this.pageRect = () => {
+      const p = POSE.open, m = mul(view(p.dist), rootOf(p));
+      const px0 = -geo.W / 2 + 0.2, px1 = geo.W / 2 - 1.1, py = 125 / 2 - 1.1, z = geo.T / 2 - geo.C;
+      const at = (x, y) => {
+        const v = [0, 1, 2, 3].map((r) => m[r] * x + m[4 + r] * y + m[8 + r] * z + m[12 + r]);
+        return [(v[0] / v[3] * 0.5 + 0.5) * 390, (0.5 - v[1] / v[3] * 0.5) * 844];
+      };
+      const c = [at(px0, -py), at(px0, py), at(px1, -py), at(px1, py)];
+      const xs = c.map((q) => q[0]), ys = c.map((q) => q[1]);
+      return { left: Math.min(...xs), top: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
+    };
+
+    // ---------- choreography: every step eases from wherever the last one ended ----------
+    const mix = (a, b, k) => a + (b - a) * k;
+    const blend = (a, b, k) => { const o = {}; for (const key of Object.keys(a)) o[key] = mix(a[key], b[key], k); return o; };
+    const span = (e, from, length) => clamp((e - from) / length);
+    let last = 0;
+
+    const draw = (now) => {
+      this.frame = requestAnimationFrame(draw);
+      if (!this.began) this.began = now;
+      const e = this.calm ? 60 : (now - this.began) / 1000 + this.skip;
+      const step = this.step;
+      if (step === 'scan' || step === 'face') return;
+      let book = this.from.book, phone = this.from.phone, read = 0, done = 0, toFace = 0, power = 0, glare = 1, hasPhone = false;
+
+      if (step === 'welcome') {
+        const k = outQuint(span(e, 0, 2.2));
+        book = blend(Object.assign({}, POSE.hero, { yaw: POSE.hero.yaw - 2.2, pan: POSE.hero.pan - 36, dist: POSE.hero.dist + 150 }), POSE.hero, k);
+      } else if (step === 'reveal') {
+        // lands as the open book, closes with a full turn, opens again
+        const shut = inOut(span(e, 1.35, 1.7)), open = inOut(span(e, 3.2, 1.6));
+        const turned = Object.assign({}, POSE.hero, { yaw: Math.PI * 2, pan: 8, dist: 640 });
+        book = blend(POSE.open, turned, shut);
+        book.t = 1 - span(e, 1.35, 1.5);
+        if (e >= 3.2) {
+          book = blend(turned, Object.assign({}, POSE.open, { yaw: Math.PI * 2 }), open);
+          book.t = span(e, 3.2, 1.6);
+        }
+        if (e > 4.5) this.phase('saved');
+        if (e > 6.6) this.rest('chip');
+      } else if (step === 'chip') {
+        const k = inOut(span(e, 0, 1.6));
+        book = blend(this.from.book, POSE.chip, k);
+        book.t = mix(this.from.book.t, 0, span(e, 0, 1.45));
+        const fly = outQuint(span(e, 0.9, 1.7));
+        phone = blend(PHONE.away, PHONE.hold, fly);
+        hasPhone = e > 0.9;
+        read = inOut(span(e, 2.7, 2.4));
+        done = outQuint(span(e, 5.2, 0.45));
+        // a small dip when the chip answers, like a tap
+        const tap = Math.sin(Math.PI * span(e, 5.15, 0.4));
+        phone.z -= tap * 5;
+        power = span(e, 2.4, 0.4) * (1 - span(e, 4.9, 0.35));
+        if (e > 5.9) this.rest('zoom');
+      } else if (step === 'zoom') {
+        // the phone turns to face you and its screen becomes the app
+        const k = inOut(span(e, 0, 1.25));
+        book = this.from.book;
+        phone = blend(this.from.phone, PHONE.fill(book.dist), k);
+        hasPhone = true;
+        read = 1; done = 1;
+        toFace = span(e, 0.25, 0.55);
+        glare = 1 - span(e, 0.4, 0.7);
+        if (e > 1.35) this.go('face');
+      }
+      this.now = { book, phone };
+
+      const t = book.t;
+      const swing = Math.PI * 0.994 * inOut(clamp((t - 0.24) / 0.76));
+      const pose = [step, book.t, book.yaw, book.pitch, book.pan, book.dist, phone.x, phone.y, phone.z, phone.rz, read, done, toFace, power, power ? now : 0].map((n) => (typeof n === 'number' ? n.toFixed(3) : n)).join();
+      if (pose === this.drawn) return;
+      this.drawn = pose;
+      last = now;
+      if (hasPhone) paint(read, done, toFace);
+
+      const root = rootOf(book);
+      const hx = -geo.W / 2 + 0.2, hz = geo.T / 2 - geo.C;
+      const models = {
+        front: mul(root, mul(move(hx, 0, hz), mul(ry(-swing), move(-hx, 0, -hz)))),
+        body: root,
+        spine: mul(root, mul(move(0, 0, -geo.T / 2), mul(squash(1 - (swing / Math.PI) * (geo.C / geo.T)), move(0, 0, geo.T / 2)))),
+        phone: mul(move(phone.x, phone.y, phone.z), mul(rx(phone.rx), mul(ry(phone.ry), rz(phone.rz))))
+      };
+      const drawParts = (program, withMat) => {
+        for (const name of Object.keys(parts)) {
+          if (name === 'phone' && !hasPhone) continue;
+          gl.uniformMatrix4fv(loc(program, 'uModel'), false, models[name]);
+          for (const m of parts[name]) {
+            if (withMat) gl.uniform1i(loc(program, 'uMat'), m.mat);
+            gl.bindVertexArray(m.vao);
+            gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+          }
+        }
+      };
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.viewport(0, 0, SIZE, SIZE);
+      gl.disable(gl.BLEND);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthMask(true);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(depth);
+      gl.uniformMatrix4fv(loc(depth, 'uLight'), false, light);
+      drawParts(depth, false);
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      const v = view(book.dist);
+      gl.useProgram(back);
+      gl.depthMask(false);
+      gl.uniformMatrix4fv(loc(back, 'uView'), false, v);
+      gl.uniformMatrix4fv(loc(back, 'uLight'), false, light);
+      gl.uniform1i(loc(back, 'uShadow'), 4);
+      gl.bindVertexArray(empty);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.depthMask(true);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+
+      gl.useProgram(main);
+      gl.uniformMatrix4fv(loc(main, 'uView'), false, v);
+      gl.uniformMatrix4fv(loc(main, 'uLight'), false, light);
+      gl.uniform1f(loc(main, 'uDist'), book.dist);
+      gl.uniform1f(loc(main, 'uOpen'), swing / Math.PI);
+      gl.uniform1f(loc(main, 'uGlare'), glare);
+      ['uCover', 'uSign', 'uPhoto', 'uGrain', 'uShadow', 'uScreen'].forEach((n, i) => gl.uniform1i(loc(main, n), i));
+      drawParts(main, true);
+
+      if (power > 0) {
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        gl.useProgram(ring);
+        gl.uniformMatrix4fv(loc(ring, 'uModel'), false, root);
+        gl.uniformMatrix4fv(loc(ring, 'uView'), false, v);
+        gl.uniform1f(loc(ring, 'uTime'), (now % 100000) / 1000);
+        gl.uniform1f(loc(ring, 'uPower'), power);
+        gl.bindVertexArray(empty);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.depthMask(true);
+      }
+    };
+
+    Promise.all(['/_blob/7a765cade0b9a0a8130d4bcb8015469e', '/_blob/8890f07fcf4eef4b17fafc3d83e71d3d', '/_blob/26073af97f308402480bb857ffe9e391', '/_blob/dad8a895e4ac93d800776c38e4c1d161'].map((url) => fetch(url).then((res) => res.blob()).then((blob) => createImageBitmap(blob))))
+      .then((images) => {
+        images.slice(0, 3).forEach((image, unit) => texture(unit, image, false));
+        face = images[3];
+        if (document.fonts) document.fonts.load('700 28px "Public Sans"').then(() => { painted = ''; this.drawn = ''; });
+        this.began = 0;
+        this.setState({ ready: true });
+        this.frame = requestAnimationFrame(draw);
+      })
+      .catch((error) => console.error(error));
+  }
+
+  renderVals() {
+    const s = this.state;
+    const step = s.step;
+    const dark = step === 'scan' || step === 'face' || s.fly === 'from' || s.night;
+    const done = s.sec >= SECTORS.length;
+    const cur = SECTORS[Math.min(s.sec, SECTORS.length - 1)];
+    const ticks = Array.from({ length: 72 }, (_, i) => {
+      const deg = i * 5 + 2.5;
+      let k = 0, pos = 0;
+      SECTORS.forEach((q, j) => { const d = (deg - q.from + 360) % 360; if (d < 90) { k = j; pos = Math.floor(d / 5); } });
+      const filled = k < s.sec || (k === s.sec && pos < s.fill);
+      const live = k === s.sec && !filled && !s.note;
+      const len = filled ? 14 : (live ? 20 : 10);
+      return { deg, len: len + 'px', top: (-len) + 'px', color: filled ? '#34C07A' : (live ? '#ffffff' : '#4A4A52') };
+    });
+    const mirror = (k, x) => 'scale(' + (-k) + ', ' + k + ') translateX(' + x + 'px)';
+    const rect = s.fly === 'to' && this.pageRect ? this.pageRect() : { left: 31, top: 265, width: 328, height: 231 };
+    const titles = { welcome: 'Add your passport', reveal: 'Got your photo page', chip: 'Now hold your iPhone to your passport', zoom: '' };
+    return {
+      attach: this.attach,
+      waitingImage: !s.ready && step === 'welcome',
+      ink: '#ffffff',
+      ground: step === 'face' || s.night ? '#000000' : '#f0f0f0',
+      headShow: step === 'face' || step === 'scan' || s.night ? 0 : 1,
+      headWait: s.fly ? '460ms' : '0ms',
+      foot: dark ? '#ffffff' : '#1b1b1b',
+      canvasShow: step === 'scan' || step === 'face' || s.fly === 'from' ? 0 : 1,
+      canvasWait: s.fly === 'to' ? '800ms' : '0ms',
+      isWelcome: step === 'welcome',
+      scanLayer: step === 'scan' || !!s.fly,
+      scanShow: step === 'scan' || s.fly === 'from' ? 1 : 0,
+      scanEvents: step === 'scan' ? 'auto' : 'none',
+      flying: !!s.fly,
+      flyLeft: rect.left + 'px', flyTop: rect.top + 'px', flyWidth: rect.width + 'px', flyHeight: rect.height + 'px',
+      flyRadius: s.fly === 'to' ? '2px' : '6px',
+      flyShow: s.fly === 'to' ? 0 : 1,
+      title: titles[step] || '',
+      titleShow: step === 'welcome' || step === 'chip' || (step === 'reveal' && s.saved) ? 1 : 0,
+      closable: step === 'reveal' || step === 'chip',
+      isChip: step === 'chip',
+      waiting: s.waiting,
+      isFace: step === 'face',
+      faceTitle: done ? 'Face matched' : 'Turn your head slowly',
+      faceDone: done,
+      sway: done || s.note ? 'translate(0px, 0px) scale(-1.12, 1.12)' : 'translate(' + cur.dx + 'px, ' + cur.dy + 'px) scale(-1.16, 1.16)',
+      ticks,
+      status: done ? 'All four sectors complete' : (s.note || cur.prompt),
+      statusColor: done || s.note ? '#34C07A' : '#ffffff',
+      toScan: () => this.go('scan'),
+      toWelcome: () => this.go('welcome'),
+      capture: () => this.capture(),
+      next: () => {
+        this.auto = true;
+        if (step === 'reveal') this.go('chip');
+        else if (this.calm) this.go('face');
+        else this.go('zoom');
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

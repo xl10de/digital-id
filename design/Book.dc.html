@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Passport book in 3D</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+button:active{opacity:0.7}
+.sq14{clip-path:shape(from 22.40px 0px, hline to calc(100% - 22.40px), curve by 14.76px 1.53px with 7.84px 0px / 11.76px 0px, arc by 6.12px 6.12px of 14.00px cw small, curve by 1.53px 14.76px with 1.53px 2.99px / 1.53px 6.92px, vline to calc(100% - 22.40px), curve by -1.53px 14.76px with 0px 7.84px / 0px 11.76px, arc by -6.12px 6.12px of 14.00px cw small, curve by -14.76px 1.53px with -2.99px 1.53px / -6.92px 1.53px, hline to 22.40px, curve by -14.76px -1.53px with -7.84px 0px / -11.76px 0px, arc by -6.12px -6.12px of 14.00px cw small, curve by -1.53px -14.76px with -1.53px -2.99px / -1.53px -6.92px, vline to 22.40px, curve by 1.53px -14.76px with 0px -7.84px / 0px -11.76px, arc by 6.12px -6.12px of 14.00px cw small, curve by 14.76px -1.53px with 2.99px -1.53px / 6.92px -1.53px, close)}
+.sq14:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+</style>
+</helmet>
+<div style="width: 600px; height: 844px; display: flex; flex-direction: column; background: #E8EAEF; color: #101F3F; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; overflow: hidden">
+  <h1 style="margin: 0; padding: 32px 32px 0; font-size: 34px; line-height: 41px; font-weight: 700">Passport book</h1>
+  <div style="position: relative; width: 600px; height: 660px">
+    <sc-if value="{{ waiting }}" hint-placeholder-val="{{ true }}">
+      <img src="/_blob/7a765cade0b9a0a8130d4bcb8015469e" alt="" style="position: absolute; left: 127px; top: 85px; width: 346px; height: 492px">
+    </sc-if>
+    <canvas ref="{{ attach }}" role="img" aria-label="3D model of a specimen United States passport book that opens to the photo page" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerCancel="{{ cancel }}" style="position: relative; display: block; width: 600px; height: 660px; cursor: grab; touch-action: none"></canvas>
+  </div>
+  <div style="display: flex; gap: 12px; padding: 0 32px">
+    <sc-for list="{{ buttons }}" as="b" hint-placeholder-count="4">
+      <button class="sq14" onClick="{{ b.act }}" aria-pressed="{{ b.on }}" style="flex: 1 1 0; height: 48px; border: 0; border-radius: 14px; background: {{ b.bg }}; color: {{ b.fg }}; font-size: 16px; font-weight: 600">{{ b.label }}</button>
+    </sc-for>
+  </div>
+  <div style="margin-top: 12px; text-align: center; font-size: 13px; line-height: 18px; color: #4A5575">{{ hint }}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":600,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { ready: false, mode: 'closed', view: 'angle' };
+    this.mode = 'closed';
+    this.openT = 0;
+    this.cur = { yaw: -0.52, pitch: 0.12, dist: 340, pan: 0 };
+    this.goal = { yaw: -0.52, pitch: 0.12, dist: 340, pan: 0 };
+    this.sway = true;
+    this.attach = (el) => { if (el && el !== this.el) { this.el = el; this.start(el); } };
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.frame); }
+
+  // Millimetres. 0 printed cover, 1 cloth, 2 page edges, 3 signature page, 4 photo page.
+  geometry() {
+    const W = 88, H = 125, T = 6.6, C = 0.9, R = 4, r = 0.5, BULGE = 1.7;
+    const group = () => ({ meshes: {} });
+    const mesh = (g, m) => g.meshes[m] || (g.meshes[m] = { pos: [], nrm: [], uv: [], idx: [] });
+    const vert = (g, m, p, n, uv) => { const s = mesh(g, m); s.pos.push(...p); s.nrm.push(...n); s.uv.push(...uv); return s.pos.length / 3 - 1; };
+    const tri = (g, m, a, b, c) => mesh(g, m).idx.push(a, b, c);
+    const outline = (x0, x1, y0, y1, rl, rr) => {
+      const pts = [];
+      for (const [cx, cy, rad, from] of [[x0 + rl, y0 + rl, rl, 180], [x1 - rr, y0 + rr, rr, 270], [x1 - rr, y1 - rr, rr, 0], [x0 + rl, y1 - rl, rl, 90]]) {
+        for (let i = 0; i <= 12; i++) {
+          const a = (from + (i / 12) * 90) * Math.PI / 180;
+          pts.push({ x: cx + rad * Math.cos(a), y: cy + rad * Math.sin(a), nx: Math.cos(a), ny: Math.sin(a) });
+        }
+      }
+      return pts;
+    };
+    const slab = (g, pts, z0, z1, top, bottom, side) => {
+      for (const [face, z, nz] of [[top, z1, 1], [bottom, z0, -1]]) {
+        const centre = vert(g, face.m, [0, 0, z], [0, 0, nz], face.uv(0, 0));
+        const ring = pts.map((p) => vert(g, face.m, [p.x, p.y, z], [0, 0, nz], face.uv(p.x, p.y)));
+        ring.forEach((v, i) => { const w = ring[(i + 1) % ring.length]; nz > 0 ? tri(g, face.m, centre, v, w) : tri(g, face.m, centre, w, v); });
+      }
+      pts.forEach((p, i) => {
+        const q = pts[(i + 1) % pts.length];
+        const a = vert(g, side, [p.x, p.y, z0], [p.nx, p.ny, 0], [0, 0]);
+        const b = vert(g, side, [q.x, q.y, z0], [q.nx, q.ny, 0], [0, 0]);
+        const c = vert(g, side, [q.x, q.y, z1], [q.nx, q.ny, 0], [0, 1]);
+        const d = vert(g, side, [p.x, p.y, z1], [p.nx, p.ny, 0], [0, 1]);
+        tri(g, side, a, b, c); tri(g, side, a, c, d);
+      });
+    };
+    const plain = (m) => ({ m, uv: () => [0, 0] });
+    const cover = outline(-W / 2, W / 2, -H / 2, H / 2, r, R);
+    const front = group(), body = group(), spine = group();
+    slab(front, cover, T / 2 - C, T / 2,
+      { m: 0, uv: (x, y) => [(x + W / 2) / W, (H / 2 - y) / H] },
+      { m: 3, uv: (x, y) => [(y + H / 2) / H, (W / 2 - x) / W] }, 1);
+    slab(body, cover, -T / 2, -T / 2 + C, plain(1), plain(1), 1);
+    const px0 = -W / 2 + 0.2, px1 = W / 2 - 1.1, py = H / 2 - 1.1;
+    slab(body, outline(px0, px1, -py, py, 0.2, R - 1), -T / 2 + C, T / 2 - C,
+      { m: 4, uv: (x, y) => [(y + py) / (py * 2), (x - px0) / (px1 - px0)] }, plain(2), 2);
+    const N = 18, x0 = -W / 2 + r;
+    const arc = [];
+    for (let i = 0; i <= N; i++) {
+      const t = (i / N) * Math.PI;
+      const nx = -Math.sin(t) / BULGE, nz = Math.cos(t) / (T / 2), len = Math.hypot(nx, nz);
+      arc.push({ x: x0 - (BULGE + r) * Math.sin(t), z: (T / 2) * Math.cos(t), nx: nx / len, nz: nz / len });
+    }
+    for (let i = 0; i < N; i++) {
+      const p = arc[i], q = arc[i + 1];
+      const a = vert(spine, 1, [p.x, -H / 2, p.z], [p.nx, 0, p.nz], [0, 0]);
+      const b = vert(spine, 1, [q.x, -H / 2, q.z], [q.nx, 0, q.nz], [0, 0]);
+      const c = vert(spine, 1, [q.x, H / 2, q.z], [q.nx, 0, q.nz], [0, 0]);
+      const d = vert(spine, 1, [p.x, H / 2, p.z], [p.nx, 0, p.nz], [0, 0]);
+      tri(spine, 1, a, c, b); tri(spine, 1, a, d, c);
+      for (const [y, ny] of [[H / 2, 1], [-H / 2, -1]]) {
+        const o = vert(spine, 1, [x0, y, 0], [0, ny, 0], [0, 0]);
+        const e = vert(spine, 1, [p.x, y, p.z], [0, ny, 0], [0, 0]);
+        const f = vert(spine, 1, [q.x, y, q.z], [0, ny, 0], [0, 0]);
+        ny > 0 ? tri(spine, 1, o, f, e) : tri(spine, 1, o, e, f);
+      }
+    }
+    return { front, body, spine, W, T, C };
+  }
+
+  start(canvas) {
+    const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true });
+    if (!gl) return;
+    const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\nprecision highp sampler2DShadow;\n' + src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
+    const link = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, compile(gl.VERTEX_SHADER, vs)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p)); return p; };
+
+    const VS = `
+      layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm; layout(location=2) in vec2 aUv;
+      uniform mat4 uModel, uView, uLight;
+      out vec3 vW, vO, vN; out vec2 vUv; out vec4 vL;
+      void main(){ vec4 w = uModel * vec4(aPos,1.0); vW = w.xyz; vO = aPos; vN = aNrm; vUv = aUv; vL = uLight * w; gl_Position = uView * w; }`;
+
+    const SHADOW = `
+      uniform sampler2DShadow uShadow;
+      float lit(vec4 L, float radius, float bias){
+        vec3 p = L.xyz / L.w * 0.5 + 0.5;
+        if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0 || p.z > 1.0) return 1.0;
+        float sum = 0.0;
+        float spin = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.28318;
+        for (int i = 0; i < 40; i++) {
+          float a = float(i) * 2.39996 + spin; float r = sqrt((float(i) + 0.5) / 40.0) * radius;
+          sum += texture(uShadow, vec3(p.xy + vec2(cos(a), sin(a)) * r, p.z - bias));
+        }
+        return sum / 40.0;
+      }`;
+
+    const FS = SHADOW + `
+      in vec3 vW, vO, vN; in vec2 vUv; in vec4 vL;
+      uniform mat4 uModel; uniform int uMat; uniform float uDist, uOpen;
+      uniform sampler2D uCover, uSign, uPhoto, uGrain;
+      out vec4 color;
+      vec3 toLinear(vec3 c){ return pow(c, vec3(2.2)); }
+      float foilAt(vec2 uv){ vec3 c = texture(uCover, uv).rgb; return smoothstep(0.04, 0.24, c.r - c.b); }
+      vec3 perturb(vec3 N, vec2 uv, vec3 t){
+        vec3 dp1 = dFdx(vW), dp2 = dFdy(vW); vec2 du1 = dFdx(uv), du2 = dFdy(uv);
+        vec3 a = cross(dp2, N), b = cross(N, dp1);
+        vec3 T = a * du1.x + b * du2.x, B = a * du1.y + b * du2.y;
+        float s = inversesqrt(max(max(dot(T,T), dot(B,B)), 1e-12));
+        return normalize(mat3(T * s, B * s, N) * t);
+      }
+      // a studio: soft ceiling-to-floor gradient with three softboxes
+      float box(vec3 R, vec3 c, float size, float rough){
+        float a = acos(clamp(dot(R, normalize(c)), -1.0, 1.0));
+        return 1.0 - smoothstep(size * (1.0 - 0.5 * rough) - 0.04, size + rough * 0.9 + 0.04, a);
+      }
+      vec3 studio(vec3 R, float rough){
+        vec3 sky = mix(vec3(0.07,0.065,0.062), vec3(0.50,0.53,0.58), smoothstep(-0.6, 0.9, R.y));
+        sky += vec3(1.0,0.96,0.9) * 3.2 * box(R, vec3(-0.66,0.42,0.62), 0.5, rough);
+        sky += vec3(0.8,0.87,1.0) * 1.5 * box(R, vec3(0.9,0.1,0.42), 0.22, rough);
+        sky += vec3(1.0,0.98,0.95) * 0.75 * box(R, vec3(0.05,0.28,1.0), 0.36, rough);
+        return sky;
+      }
+      float ggx(float NoH, float a){ float a2 = a * a; float d = NoH * NoH * (a2 - 1.0) + 1.0; return a2 / (3.14159 * d * d); }
+      vec3 neutral(vec3 c){
+        float x = min(c.r, min(c.g, c.b)); c -= x < 0.08 ? x - 6.25 * x * x : 0.04;
+        float peak = max(c.r, max(c.g, c.b)); if (peak < 0.76) return c;
+        float np = 1.0 - 0.0576 / (peak - 0.52); c *= np / peak;
+        return mix(c, vec3(np), 1.0 - 1.0 / (0.15 * (peak - np) + 1.0));
+      }
+      void main(){
+        vec3 nObj = normalize(vN);
+        float ao = 1.0;
+        if (uMat == 3 || uMat == 4) {
+          float d = vO.x + 43.5;
+          // paper is never quite flat
+          vec2 cockle = vec2(sin(vO.y * 0.083 + vO.x * 0.11) + 0.5 * sin(vO.y * 0.23 - vO.x * 0.05), sin(vO.x * 0.097 - vO.y * 0.06)) * 0.028;
+          nObj = normalize(nObj - vec3(0.5 * exp(-d / 4.5) * uOpen, 0.0, 0.0) + vec3(cockle, 0.0));
+          ao = mix(0.5, 1.0, smoothstep(0.0, 10.0, d));
+        }
+        vec3 N = normalize(mat3(uModel) * nObj);
+        vec3 V = normalize(vec3(0.0, 0.0, uDist) - vW);
+        vec3 albedo; float rough, metal = 0.0, coat = 0.0;
+        if (uMat == 0 || uMat == 1) {
+          vec2 gUv = (vO.xy + vO.z * vec2(0.6, 0.4)) / 11.0;
+          vec3 g = texture(uGrain, gUv).xyz * 2.0 - 1.0;
+          vec3 base = uMat == 0 ? texture(uCover, vUv).rgb : vec3(0.106,0.149,0.278);
+          if (uMat == 0) metal = foilAt(vUv);
+          N = perturb(N, gUv, normalize(vec3(g.xy * mix(0.75, 0.22, metal), 1.0)));
+          if (uMat == 0) {
+            vec2 e = vec2(1.6 / 1056.0, 1.6 / 1500.0);
+            vec2 slope = vec2(foilAt(vUv + vec2(e.x,0.0)) - foilAt(vUv - vec2(e.x,0.0)), foilAt(vUv + vec2(0.0,e.y)) - foilAt(vUv - vec2(0.0,e.y)));
+            N = perturb(N, vUv, normalize(vec3(slope * 0.55, 1.0)));
+          }
+          albedo = mix(toLinear(base) * (1.0 + g.x * 0.18), vec3(0.86,0.62,0.27), metal);
+          rough = mix(0.58, 0.30, metal);
+        } else if (uMat == 2) {
+          float leaf = sin(vO.z * 19.0) * 0.5 + 0.5;
+          albedo = toLinear(vec3(0.90,0.89,0.91)) * mix(0.72, 1.0, leaf);
+          ao = mix(0.62, 1.0, smoothstep(0.0, 1.1, 2.4 - abs(vO.z)));
+          rough = 0.85;
+        } else {
+          vec3 base = uMat == 3 ? texture(uSign, vUv, -0.6).rgb : texture(uPhoto, vUv, -0.6).rgb;
+          albedo = toLinear(base);
+          rough = uMat == 4 ? 0.55 : 0.82;
+          vec2 pUv = vO.xy / 17.0;
+          vec3 tooth = texture(uGrain, pUv).xyz * 2.0 - 1.0;
+          N = perturb(N, pUv, normalize(vec3(tooth.xy * (uMat == 4 ? 0.07 : 0.2), 1.0)));
+          coat = uMat == 4 ? 1.0 : 0.0;
+        }
+        float NoV = max(dot(N, V), 0.001);
+        vec3 F0 = mix(vec3(0.04), albedo, metal);
+        vec3 L = normalize(vec3(-0.36, 0.52, 0.78));
+        float shade = lit(vL, 0.004, 0.0022 + 0.004 * (1.0 - max(dot(normalize(mat3(uModel) * normalize(vN)), L), 0.0)));
+        float NoL = max(dot(N, L), 0.0);
+        vec3 H = normalize(L + V);
+        float a = rough * rough;
+        vec3 F = F0 + (1.0 - F0) * pow(1.0 - max(dot(V, H), 0.0), 5.0);
+        vec3 spec = ggx(max(dot(N, H), 0.0), a) * F / (4.0 * max(NoL * (1.0 - a) + a, NoV * (1.0 - a) + a) + 0.001);
+        vec3 diffuse = albedo * (1.0 - metal);
+        vec3 key = vec3(1.0, 0.955, 0.89) * 1.45;
+        vec3 c = (diffuse + spec * 3.14159) * key * NoL * shade;
+        c += diffuse * vec3(0.55,0.66,0.9) * 0.32 * max(dot(N, normalize(vec3(0.85,0.05,0.4))), 0.0);
+        c += diffuse * mix(vec3(0.30,0.28,0.27), vec3(0.62,0.66,0.74), N.y * 0.5 + 0.5) * 0.82 * mix(0.8, 1.0, shade);
+        vec4 q = rough * vec4(-1.0,-0.0275,-0.572,0.022) + vec4(1.0,0.0425,1.04,-0.04);
+        float k = min(q.x * q.x, exp2(-9.28 * NoV)) * q.x + q.y;
+        vec2 AB = vec2(-1.04, 1.04) * k + q.zw;
+        vec3 R = reflect(-V, N);
+        c += studio(R, rough) * (F0 * AB.x + AB.y) * mix(0.75, 1.0, shade);
+        if (uMat == 1 || (uMat == 0 && metal < 0.5)) c += vec3(0.045,0.065,0.13) * pow(1.0 - NoV, 3.0);
+        if (coat > 0.0) {
+          // the laminate over the photo page catches the softboxes
+          float fresnel = 0.04 + 0.96 * pow(1.0 - NoV, 5.0);
+          c = c * (1.0 - fresnel) + studio(R, 0.12) * fresnel * 0.9;
+        }
+        c *= ao;
+        if (uMat >= 2) c *= 0.68;
+        c = neutral(c * 1.04);
+        color = vec4(pow(c, vec3(1.0 / 2.2)), 1.0);
+      }`;
+
+    const BACK_VS = `
+      uniform mat4 uView, uLight; out vec4 vL; out vec2 vP;
+      void main(){ vec2 p = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0) * 320.0; vec4 w = vec4(p, -42.0, 1.0); vL = uLight * w; vP = p; gl_Position = uView * w; }`;
+    const BACK_FS = SHADOW + `
+      in vec4 vL; in vec2 vP; out vec4 color;
+      void main(){ float s = (1.0 - lit(vL, 0.05, 0.002)) * 0.30 * (1.0 - smoothstep(110.0, 200.0, length(vP))); color = vec4(vec3(0.07,0.09,0.17) * s, s); }`;
+    const DEPTH_VS = `layout(location=0) in vec3 aPos; uniform mat4 uModel, uLight; void main(){ gl_Position = uLight * uModel * vec4(aPos,1.0); }`;
+    const DEPTH_FS = `void main(){}`;
+
+    const main = link(VS, FS), back = link(BACK_VS, BACK_FS), depth = link(DEPTH_VS, DEPTH_FS);
+    const loc = (p, n) => gl.getUniformLocation(p, n);
+
+    const geo = this.geometry();
+    const upload = (group) => Object.keys(group.meshes).map((m) => {
+      const s = group.meshes[m];
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      [[s.pos, 3], [s.nrm, 3], [s.uv, 2]].forEach(([data, size], i) => {
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(i);
+        gl.vertexAttribPointer(i, size, gl.FLOAT, false, 0, 0);
+      });
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(s.idx), gl.STATIC_DRAW);
+      return { vao, count: s.idx.length, mat: Number(m) };
+    });
+    const parts = { front: upload(geo.front), body: upload(geo.body), spine: upload(geo.spine) };
+    const empty = gl.createVertexArray();
+
+    const SIZE = 2048;
+    const shadowTex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE4);
+    gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SIZE, SIZE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+    const fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadowTex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+    const texture = (unit, source, repeat) => {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+    };
+    // cloth grain, made here as a tileable normal map
+    const G = 256, height = new Float32Array(G * G), grain = new Uint8Array(G * G * 4);
+    let seed = 11;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < G * G; i++) height[i] = random();
+    const at = (x, y) => height[((y + G) % G) * G + ((x + G) % G)];
+    const soft = (x, y) => (at(x, y) * 2 + at(x + 1, y) + at(x - 1, y) + at(x, y + 1) + at(x, y - 1)) / 6 + (((x >> 1) + (y >> 1)) % 2) * 0.12;
+    for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
+      const nx = (soft(x - 1, y) - soft(x + 1, y)) * 1.5, ny = (soft(x, y - 1) - soft(x, y + 1)) * 1.5, len = Math.hypot(nx, ny, 1), o = (y * G + x) * 4;
+      grain[o] = (nx / len * 0.5 + 0.5) * 255; grain[o + 1] = (ny / len * 0.5 + 0.5) * 255; grain[o + 2] = (1 / len * 0.5 + 0.5) * 255; grain[o + 3] = 255;
+    }
+    texture(3, new ImageData(new Uint8ClampedArray(grain.buffer), G, G), true);
+
+    const mul = (a, b) => { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
+    const move = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
+    const rx = (a) => [1, 0, 0, 0, 0, Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1];
+    const ry = (a) => [Math.cos(a), 0, -Math.sin(a), 0, 0, 1, 0, 0, Math.sin(a), 0, Math.cos(a), 0, 0, 0, 0, 1];
+    const rz = (a) => [Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+    const squash = (k) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, k, 0, 0, 0, 0, 1];
+
+    // the key light's view, for shadows
+    const L = [-0.36, 0.52, 0.78].map((v) => v / Math.hypot(0.36, 0.52, 0.78));
+    const side = (() => { const v = [L[2], 0, -L[0]]; const n = Math.hypot(...v); return v.map((c) => c / n); })();
+    const up = [L[1] * side[2] - L[2] * side[1], L[2] * side[0] - L[0] * side[2], L[0] * side[1] - L[1] * side[0]];
+    const E = 150;
+    const light = [side[0] / E, up[0] / E, -L[0] / 300, 0, side[1] / E, up[1] / E, -L[1] / 300, 0, side[2] / E, up[2] / E, -L[2] / 300, 0, 0, 0, 0, 1];
+
+    const scale = 2;
+    canvas.width = 600 * scale;
+    canvas.height = 660 * scale;
+    const f = 1 / Math.tan(14 * Math.PI / 180), aspect = 600 / 660, near = 40, far = 900;
+    const view = (dist) => [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far) + dist * (far + near) / (far - near), dist];
+
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    const ease = (v) => v * v * (3 - 2 * v);
+    const begin = performance.now();
+    let last = begin;
+
+    const draw = (now) => {
+      const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
+      last = now;
+      const want = this.mode === 'closed' ? 0 : 1;
+      this.openT = calm ? want : clamp(this.openT + (want > this.openT ? 1 : -1) * Math.min(dt / 1.5, Math.abs(want - this.openT)));
+      const k = calm ? 1 : 1 - Math.exp(-dt * 7);
+      for (const key of Object.keys(this.cur)) this.cur[key] += (this.goal[key] - this.cur[key]) * k;
+      const t = this.openT;
+      const roll = -Math.PI / 2 * ease(clamp(t / 0.55));
+      const swing = Math.PI * 0.994 * ease(clamp((t - 0.28) / 0.72));
+      const age = now - begin;
+      const sway = this.sway && !calm && this.mode === 'closed' ? Math.sin(age / 2100) * 0.14 * (1 - clamp((age - 6000) / 3000)) : 0;
+      // only redraw while something is moving
+      const pose = [t, this.cur.yaw + sway, this.cur.pitch, this.cur.dist, this.cur.pan].map((n) => n.toFixed(3)).join();
+      if (pose === this.drawn) { this.frame = requestAnimationFrame(draw); return; }
+      this.drawn = pose;
+      const root = mul(move(0, this.cur.pan, 0), mul(rx(this.cur.pitch), mul(ry(this.cur.yaw + sway), rz(roll))));
+      const hx = -geo.W / 2 + 0.2, hz = geo.T / 2 - geo.C;
+      const models = {
+        front: mul(root, mul(move(hx, 0, hz), mul(ry(-swing), move(-hx, 0, -hz)))),
+        body: root,
+        spine: mul(root, mul(move(0, 0, -geo.T / 2), mul(squash(1 - (swing / Math.PI) * (geo.C / geo.T)), move(0, 0, geo.T / 2))))
+      };
+      const drawParts = (program, withMat) => {
+        for (const name of Object.keys(parts)) {
+          gl.uniformMatrix4fv(loc(program, 'uModel'), false, models[name]);
+          for (const m of parts[name]) {
+            if (withMat) gl.uniform1i(loc(program, 'uMat'), m.mat);
+            gl.bindVertexArray(m.vao);
+            gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+          }
+        }
+      };
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.viewport(0, 0, SIZE, SIZE);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthMask(true);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(depth);
+      gl.uniformMatrix4fv(loc(depth, 'uLight'), false, light);
+      drawParts(depth, false);
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      const v = view(this.cur.dist);
+
+      gl.useProgram(back);
+      gl.depthMask(false);
+      gl.uniformMatrix4fv(loc(back, 'uView'), false, v);
+      gl.uniformMatrix4fv(loc(back, 'uLight'), false, light);
+      gl.uniform1i(loc(back, 'uShadow'), 4);
+      gl.bindVertexArray(empty);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.depthMask(true);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+
+      gl.useProgram(main);
+      gl.uniformMatrix4fv(loc(main, 'uView'), false, v);
+      gl.uniformMatrix4fv(loc(main, 'uLight'), false, light);
+      gl.uniform1f(loc(main, 'uDist'), this.cur.dist);
+      gl.uniform1f(loc(main, 'uOpen'), swing / Math.PI);
+      ['uCover', 'uSign', 'uPhoto', 'uGrain', 'uShadow'].forEach((n, i) => gl.uniform1i(loc(main, n), i));
+      drawParts(main, true);
+      this.frame = requestAnimationFrame(draw);
+    };
+
+    Promise.all(['/_blob/7a765cade0b9a0a8130d4bcb8015469e', '/_blob/8890f07fcf4eef4b17fafc3d83e71d3d', '/_blob/26073af97f308402480bb857ffe9e391'].map((url) => fetch(url).then((res) => res.blob()).then((blob) => createImageBitmap(blob))))
+      .then((images) => {
+        images.forEach((image, unit) => texture(unit, image, false));
+        this.setState({ ready: true });
+        this.frame = requestAnimationFrame(draw);
+      })
+      .catch((error) => console.error(error));
+  }
+
+  show(mode, view) {
+    const goals = {
+      angle: { yaw: -0.52, pitch: 0.12, dist: 340, pan: 0 },
+      front: { yaw: 0, pitch: 0, dist: 340, pan: 0 },
+      back: { yaw: Math.PI, pitch: 0, dist: 340, pan: 0 },
+      open: { yaw: 0, pitch: -0.1, dist: 418, pan: -44 },
+      photo: { yaw: 0, pitch: 0, dist: 292, pan: 0 }
+    };
+    const goal = Object.assign({}, goals[mode === 'closed' ? view : mode]);
+    const turn = Math.PI * 2;
+    this.cur.yaw -= Math.round((this.cur.yaw - goal.yaw) / turn) * turn;
+    this.mode = mode;
+    this.goal = goal;
+    this.sway = false;
+    this.setState({ mode, view });
+  }
+
+  renderVals() {
+    const { mode, view } = this.state;
+    const button = (label, on, primary, act) => ({ label, on, act, bg: primary ? '#162C54' : (on ? '#C9D1E4' : '#FFFFFF'), fg: primary ? '#FFFFFF' : '#101F3F' });
+    const buttons = mode === 'closed'
+      ? [button('Open', false, true, () => this.show('open', view)),
+        button('Front', view === 'front', false, () => this.show('closed', 'front')),
+        button('Angle', view === 'angle', false, () => this.show('closed', 'angle')),
+        button('Back', view === 'back', false, () => this.show('closed', 'back'))]
+      : [button('Close', false, true, () => this.show('closed', 'angle')),
+        button('Both pages', mode === 'open', false, () => this.show('open', view)),
+        button('Photo page', mode === 'photo', false, () => this.show('photo', view))];
+    return {
+      attach: this.attach,
+      waiting: !this.state.ready,
+      buttons,
+      hint: mode === 'closed' ? 'Click the passport to open it. Drag to turn it.' : 'Drag to tilt it in the light.',
+      down: (e) => {
+        this.drag = { x: e.clientX, y: e.clientY, moved: 0 };
+        this.sway = false;
+        e.currentTarget.setPointerCapture(e.pointerId);
+      },
+      move: (e) => {
+        const d = this.drag;
+        if (!d) return;
+        const dx = e.clientX - d.x, dy = e.clientY - d.y;
+        d.moved += Math.abs(dx) + Math.abs(dy);
+        d.x = e.clientX; d.y = e.clientY;
+        if (d.moved < 5) return;
+        const closed = this.mode === 'closed';
+        const limit = (value, max) => Math.max(-max, Math.min(max, value));
+        this.goal.yaw = closed ? this.goal.yaw + dx * 0.011 : limit(this.goal.yaw + dx * 0.004, 0.45);
+        this.goal.pitch = limit(this.goal.pitch + dy * (closed ? 0.008 : 0.004), closed ? 1.2 : 0.45);
+        if (closed && this.state.view) this.setState({ view: '' });
+      },
+      up: () => {
+        const d = this.drag;
+        this.drag = null;
+        if (d && d.moved < 5) {
+          if (this.mode === 'closed') this.show('open', this.state.view);
+          else this.show(this.mode === 'open' ? 'photo' : 'open', this.state.view);
+        }
+      },
+      cancel: () => { this.drag = null; }
+    };
+  }
+}
+</script>
+</body>
+</html>

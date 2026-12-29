@@ -1,0 +1,16 @@
+{
+  "name": "U.S. Digital ID",
+  "short_name": "Digital ID",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#162e51",
+  "theme_color": "#162e51",
+  "icons": [
+    {
+      "src": "assets/app-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}

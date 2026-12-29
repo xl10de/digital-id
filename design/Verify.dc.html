@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verifying</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font-family:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.sq12{border-radius:8px;clip-path:shape(from 12.80px 0px, hline to calc(100% - 12.80px), curve by 8.43px 0.87px with 4.48px 0px / 6.72px 0px, arc by 3.50px 3.50px of 8.00px cw small, curve by 0.87px 8.43px with 0.87px 1.71px / 0.87px 3.95px, vline to calc(100% - 12.80px), curve by -0.87px 8.43px with 0px 4.48px / 0px 6.72px, arc by -3.50px 3.50px of 8.00px cw small, curve by -8.43px 0.87px with -1.71px 0.87px / -3.95px 0.87px, hline to 12.80px, curve by -8.43px -0.87px with -4.48px 0px / -6.72px 0px, arc by -3.50px -3.50px of 8.00px cw small, curve by -0.87px -8.43px with -0.87px -1.71px / -0.87px -3.95px, vline to 12.80px, curve by 0.87px -8.43px with 0px -4.48px / 0px -6.72px, arc by 3.50px -3.50px of 8.00px cw small, curve by 8.43px -0.87px with 1.71px -0.87px / 3.95px -0.87px, close)}
+.sq16{border-radius:8px;clip-path:shape(from 12.80px 0px, hline to calc(100% - 12.80px), curve by 8.43px 0.87px with 4.48px 0px / 6.72px 0px, arc by 3.50px 3.50px of 8.00px cw small, curve by 0.87px 8.43px with 0.87px 1.71px / 0.87px 3.95px, vline to calc(100% - 12.80px), curve by -0.87px 8.43px with 0px 4.48px / 0px 6.72px, arc by -3.50px 3.50px of 8.00px cw small, curve by -8.43px 0.87px with -1.71px 0.87px / -3.95px 0.87px, hline to 12.80px, curve by -8.43px -0.87px with -4.48px 0px / -6.72px 0px, arc by -3.50px -3.50px of 8.00px cw small, curve by -0.87px -8.43px with -0.87px -1.71px / -0.87px -3.95px, vline to 12.80px, curve by 0.87px -8.43px with 0px -4.48px / 0px -6.72px, arc by 3.50px -3.50px of 8.00px cw small, curve by 8.43px -0.87px with 1.71px -0.87px / 3.95px -0.87px, close)}
+.sq18{border-radius:8px;clip-path:shape(from 12.80px 0px, hline to calc(100% - 12.80px), curve by 8.43px 0.87px with 4.48px 0px / 6.72px 0px, arc by 3.50px 3.50px of 8.00px cw small, curve by 0.87px 8.43px with 0.87px 1.71px / 0.87px 3.95px, vline to calc(100% - 12.80px), curve by -0.87px 8.43px with 0px 4.48px / 0px 6.72px, arc by -3.50px 3.50px of 8.00px cw small, curve by -8.43px 0.87px with -1.71px 0.87px / -3.95px 0.87px, hline to 12.80px, curve by -8.43px -0.87px with -4.48px 0px / -6.72px 0px, arc by -3.50px -3.50px of 8.00px cw small, curve by -0.87px -8.43px with -0.87px -1.71px / -0.87px -3.95px, vline to 12.80px, curve by 0.87px -8.43px with 0px -4.48px / 0px -6.72px, arc by 3.50px -3.50px of 8.00px cw small, curve by 8.43px -0.87px with 1.71px -0.87px / 3.95px -0.87px, close)}
+.sq22{border-radius:12px;clip-path:shape(from 19.20px 0px, hline to calc(100% - 19.20px), curve by 12.65px 1.31px with 6.72px 0px / 10.08px 0px, arc by 5.24px 5.24px of 12.00px cw small, curve by 1.31px 12.65px with 1.31px 2.57px / 1.31px 5.93px, vline to calc(100% - 19.20px), curve by -1.31px 12.65px with 0px 6.72px / 0px 10.08px, arc by -5.24px 5.24px of 12.00px cw small, curve by -12.65px 1.31px with -2.57px 1.31px / -5.93px 1.31px, hline to 19.20px, curve by -12.65px -1.31px with -6.72px 0px / -10.08px 0px, arc by -5.24px -5.24px of 12.00px cw small, curve by -1.31px -12.65px with -1.31px -2.57px / -1.31px -5.93px, vline to 19.20px, curve by 1.31px -12.65px with 0px -6.72px / 0px -10.08px, arc by 5.24px -5.24px of 12.00px cw small, curve by 12.65px -1.31px with 2.57px -1.31px / 5.93px -1.31px, close)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.rise{animation:rise 360ms cubic-bezier(0.23,1,0.32,1) backwards}
+.press{transition:transform 140ms cubic-bezier(0.23,1,0.32,1)}.press:active{transform:scale(0.97)}
+@media (prefers-reduced-motion: reduce){.rise{animation:none}*{animation-iteration-count:1 !important}}
+.btn{border:0;width:100%}
+.row{width:100%;border:0;padding:0;background:transparent;text-align:left}
+button:disabled{cursor:default}
+select,input{font:inherit;font-size:16px;font-weight:400;color:#1b1b1b;background:transparent;border:0;padding:0;text-align:right;text-align-last:right;height:44px}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;color:#005ea2}
+input{color:#005ea2;width:150px}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fill{transform-origin:left;animation:fill 2.4s cubic-bezier(0.77,0,0.175,1) both}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 800ms linear infinite}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; display: flex; flex-direction: column; background: #f0f0f0; color: #1b1b1b; font-family: 'Public Sans', -apple-system, system-ui, sans-serif; overflow: hidden">
+  <div aria-hidden="true" style="position: relative; height: 54px; flex-shrink: 0; background: #162e51; color: #ffffff">
+    <div style="position: absolute; left: 36px; top: 17px; font-size: 18px; line-height: 22px; font-family: -apple-system, system-ui, sans-serif; font-weight: 600">9:41</div>
+    <div style="position: absolute; left: 134px; top: 11px; width: 122px; height: 35px; border-radius: 18px; background: #000000"></div>
+    <svg width="70" height="14" viewBox="0 0 70 14" fill="#ffffff" style="position: absolute; right: 28px; top: 21px"><path d="M0 9h3v4H0zM5 6.5h3V13H5zM10 4h3v9h-3zM15 1h3v12h-3zM31 13l-2.600-3.100a4 4 0 0 1 5.200 0zM25.500 6.600a8.500 8.500 0 0 1 11 0l-1.700 2a6 6 0 0 0-7.600 0zM22.500 3a13 13 0 0 1 17 0l-1.600 2a10.500 10.500 0 0 0-13.800 0z"></path><rect x="43.500" y="1.500" width="22" height="11" rx="3.500" fill="none" stroke="#ffffff" opacity="0.45"></rect><rect x="45.500" y="3.500" width="18" height="7" rx="2"></rect><path d="M67 5v4a2.200 2.200 0 0 0 0-4z" opacity="0.5"></path></svg>
+  </div>
+  <sc-if value="{{ at.list }}" hint-placeholder-val="{{ false }}">
+  <div style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; position: relative">
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; align-items: center; height: 56px; padding: 0 8px 0 16px; flex-shrink: 0; background: #162e51; color: #ffffff"><h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700">Trips</h1></div></sc-if>
+    <sc-if value="{{ hasUpcoming }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; justify-content: space-between; align-items: center; height: 56px; padding: 0 8px 0 16px; flex-shrink: 0; background: #162e51; color: #ffffff"><h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700">Trips</h1><button onClick="{{ goNew }}" aria-label="New trip" class="press" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+      <div class="rise" style="margin: 12px 16px 0">
+        <sc-if value="{{ booked }}" hint-placeholder-val="{{ true }}"><a href="Trip.dc.html" style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; align-items: center; gap: 14px; height: 72px"><span style="width: 40px; display: flex; justify-content: center; flex-shrink: 0"><svg role="img" aria-label="Flag of France" width="40" height="26.7" viewBox="0 0 3 2" style="display: block; border-radius: 3px; flex-shrink: 0"><path d="M0 0h1v2H0z" fill="#002654"></path><path d="M1 0h1v2H1z" fill="#FFFFFF"></path><path d="M2 0h1v2H2z" fill="#CE1126"></path><path d="M0 0h3v2H0z" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg></span><span style="flex-grow: 1; min-width: 0"><span style="display: block; font-size: 18px; line-height: 22px; font-weight: 400">Paris</span><span style="display: block; font-size: 16px; line-height: 19px; color: #565c65">Dec 18 – Jan 4</span></span><span style="font-size: 16px; font-weight: 700; color: #005ea2; white-space: nowrap">Today</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005ea2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-left: 4px"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></a></sc-if>
+        <sc-for list="{{ added }}" as="t" hint-placeholder-count="0"><div style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; align-items: center; gap: 14px; height: 76px"><span style="width: 40px; display: flex; justify-content: center; flex-shrink: 0"><sc-if value="{{ t.isGb }}" hint-placeholder-val="{{ false }}"><svg role="img" aria-label="Flag of the United Kingdom" width="40" height="20.0" viewBox="0 0 60 30" style="display: block; border-radius: 3px; flex-shrink: 0"><path d="M0 0h60v30H0z" fill="#012169"></path><path d="M0 0l60 30M60 0L0 30" stroke="#FFFFFF" stroke-width="6" fill="none"></path><path d="M0 0L30 15v2.236L-2 1.236zM30 15h4.472L62 28.764 60 30zM60 0v0L30 15h-4.472L58 -1.236zM30 15L0 30l-2-1.236L25.528 15z" fill="#C8102E"></path><path d="M30 0v30M0 15h60" stroke="#FFFFFF" stroke-width="10" fill="none"></path><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6" fill="none"></path><path d="M0 0h60v30H0z" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg></sc-if><sc-if value="{{ t.isJp }}" hint-placeholder-val="{{ false }}"><svg role="img" aria-label="Flag of Japan" width="40" height="26.7" viewBox="0 0 30 20" style="display: block; border-radius: 3px; flex-shrink: 0"><path d="M0 0h30v20H0z" fill="#FFFFFF"></path><circle cx="15" cy="10" r="6" fill="#BC002D"></circle><path d="M0 0h30v20H0z" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg></sc-if><sc-if value="{{ t.isIt }}" hint-placeholder-val="{{ false }}"><svg role="img" aria-label="Flag of Italy" width="40" height="26.7" viewBox="0 0 3 2" style="display: block; border-radius: 3px; flex-shrink: 0"><path d="M0 0h1v2H0z" fill="#009246"></path><path d="M1 0h1v2H1z" fill="#FFFFFF"></path><path d="M2 0h1v2H2z" fill="#CE2B37"></path><path d="M0 0h3v2H0z" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg></sc-if><sc-if value="{{ t.isIe }}" hint-placeholder-val="{{ false }}"><svg role="img" aria-label="Flag of Ireland" width="40" height="20.0" viewBox="0 0 6 3" style="display: block; border-radius: 3px; flex-shrink: 0"><path d="M0 0h2v3H0z" fill="#169B62"></path><path d="M2 0h2v3H2z" fill="#FFFFFF"></path><path d="M4 0h2v3H4z" fill="#FF883E"></path><path d="M0 0h6v3H0z" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg></sc-if></span><span style="flex-grow: 1; min-width: 0"><span style="display: block; font-size: 18px; line-height: 22px; font-weight: 400">{{ t.city }}</span><span style="display: block; font-size: 16px; line-height: 19px; color: #565c65">{{ t.dates }}</span></span></div></sc-for>
+      </div>
+      <sc-if value="{{ booked }}" hint-placeholder-val="{{ true }}">
+        <h2 style="margin: 32px 24px 4px; font-size: 16px; line-height: 20px; font-weight: 400; color: #565c65">Past</h2>
+        <div class="rise" style="margin: 0 16px; animation-delay: 60ms">
+          <button onClick="{{ openNy }}" class="row" style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; align-items: center; gap: 14px; height: 72px"><span style="width: 40px; display: flex; justify-content: center; flex-shrink: 0"><svg role="img" aria-label="Flag of United States" width="40" height="21.1" viewBox="0 0 1.9 1" style="display: block; border-radius: 3px; flex-shrink: 0"><path d="M0 0h1.9v1H0z" fill="#FFFFFF"></path><path d="M0 0.0000h1.9v0.0769H0zM0 0.1538h1.9v0.0769H0zM0 0.3077h1.9v0.0769H0zM0 0.4615h1.9v0.0769H0zM0 0.6154h1.9v0.0769H0zM0 0.7692h1.9v0.0769H0zM0 0.9231h1.9v0.0769H0z" fill="#B31942"></path><path d="M0 0h0.76v0.5385H0z" fill="#0A3161"></path><path d="M0.0633 0.0230L0.0702 0.0443L0.0926 0.0443L0.0745 0.0574L0.0814 0.0787L0.0633 0.0656L0.0452 0.0787L0.0521 0.0574L0.0340 0.0443L0.0564 0.0443zM0.1899 0.0230L0.1968 0.0443L0.2192 0.0443L0.2011 0.0574L0.2080 0.0787L0.1899 0.0656L0.1718 0.0787L0.1787 0.0574L0.1606 0.0443L0.1830 0.0443zM0.3165 0.0230L0.3234 0.0443L0.3458 0.0443L0.3277 0.0574L0.3346 0.0787L0.3165 0.0656L0.2984 0.0787L0.3053 0.0574L0.2872 0.0443L0.3096 0.0443zM0.4431 0.0230L0.4500 0.0443L0.4724 0.0443L0.4543 0.0574L0.4612 0.0787L0.4431 0.0656L0.4250 0.0787L0.4319 0.0574L0.4138 0.0443L0.4362 0.0443zM0.5697 0.0230L0.5766 0.0443L0.5990 0.0443L0.5809 0.0574L0.5878 0.0787L0.5697 0.0656L0.5516 0.0787L0.5585 0.0574L0.5404 0.0443L0.5628 0.0443zM0.6963 0.0230L0.7032 0.0443L0.7256 0.0443L0.7075 0.0574L0.7144 0.0787L0.6963 0.0656L0.6782 0.0787L0.6851 0.0574L0.6670 0.0443L0.6894 0.0443zM0.1266 0.0768L0.1335 0.0981L0.1559 0.0981L0.1378 0.1112L0.1447 0.1325L0.1266 0.1194L0.1085 0.1325L0.1154 0.1112L0.0973 0.0981L0.1197 0.0981zM0.2532 0.0768L0.2601 0.0981L0.2825 0.0981L0.2644 0.1112L0.2713 0.1325L0.2532 0.1194L0.2351 0.1325L0.2420 0.1112L0.2239 0.0981L0.2463 0.0981zM0.3798 0.0768L0.3867 0.0981L0.4091 0.0981L0.3910 0.1112L0.3979 0.1325L0.3798 0.1194L0.3617 0.1325L0.3686 0.1112L0.3505 0.0981L0.3729 0.0981zM0.5064 0.0768L0.5133 0.0981L0.5357 0.0981L0.5176 0.1112L0.5245 0.1325L0.5064 0.1194L0.4883 0.1325L0.4952 0.1112L0.4771 0.0981L0.4995 0.0981zM0.6330 0.0768L0.6399 0.0981L0.6623 0.0981L0.6442 0.1112L0.6511 0.1325L0.6330 0.1194L0.6149 0.1325L0.6218 0.1112L0.6037 0.0981L0.6261 0.0981zM0.0633 0.1306L0.0702 0.1519L0.0926 0.1519L0.0745 0.1650L0.0814 0.1863L0.0633 0.1732L0.0452 0.1863L0.0521 0.1650L0.0340 0.1519L0.0564 0.1519zM0.1899 0.1306L0.1968 0.1519L0.2192 0.1519L0.2011 0.1650L0.2080 0.1863L0.1899 0.1732L0.1718 0.1863L0.1787 0.1650L0.1606 0.1519L0.1830 0.1519zM0.3165 0.1306L0.3234 0.1519L0.3458 0.1519L0.3277 0.1650L0.3346 0.1863L0.3165 0.1732L0.2984 0.1863L0.3053 0.1650L0.2872 0.1519L0.3096 0.1519zM0.4431 0.1306L0.4500 0.1519L0.4724 0.1519L0.4543 0.1650L0.4612 0.1863L0.4431 0.1732L0.4250 0.1863L0.4319 0.1650L0.4138 0.1519L0.4362 0.1519zM0.5697 0.1306L0.5766 0.1519L0.5990 0.1519L0.5809 0.1650L0.5878 0.1863L0.5697 0.1732L0.5516 0.1863L0.5585 0.1650L0.5404 0.1519L0.5628 0.1519zM0.6963 0.1306L0.7032 0.1519L0.7256 0.1519L0.7075 0.1650L0.7144 0.1863L0.6963 0.1732L0.6782 0.1863L0.6851 0.1650L0.6670 0.1519L0.6894 0.1519zM0.1266 0.1844L0.1335 0.2057L0.1559 0.2057L0.1378 0.2188L0.1447 0.2401L0.1266 0.2270L0.1085 0.2401L0.1154 0.2188L0.0973 0.2057L0.1197 0.2057zM0.2532 0.1844L0.2601 0.2057L0.2825 0.2057L0.2644 0.2188L0.2713 0.2401L0.2532 0.2270L0.2351 0.2401L0.2420 0.2188L0.2239 0.2057L0.2463 0.2057zM0.3798 0.1844L0.3867 0.2057L0.4091 0.2057L0.3910 0.2188L0.3979 0.2401L0.3798 0.2270L0.3617 0.2401L0.3686 0.2188L0.3505 0.2057L0.3729 0.2057zM0.5064 0.1844L0.5133 0.2057L0.5357 0.2057L0.5176 0.2188L0.5245 0.2401L0.5064 0.2270L0.4883 0.2401L0.4952 0.2188L0.4771 0.2057L0.4995 0.2057zM0.6330 0.1844L0.6399 0.2057L0.6623 0.2057L0.6442 0.2188L0.6511 0.2401L0.6330 0.2270L0.6149 0.2401L0.6218 0.2188L0.6037 0.2057L0.6261 0.2057zM0.0633 0.2382L0.0702 0.2595L0.0926 0.2595L0.0745 0.2726L0.0814 0.2939L0.0633 0.2808L0.0452 0.2939L0.0521 0.2726L0.0340 0.2595L0.0564 0.2595zM0.1899 0.2382L0.1968 0.2595L0.2192 0.2595L0.2011 0.2726L0.2080 0.2939L0.1899 0.2808L0.1718 0.2939L0.1787 0.2726L0.1606 0.2595L0.1830 0.2595zM0.3165 0.2382L0.3234 0.2595L0.3458 0.2595L0.3277 0.2726L0.3346 0.2939L0.3165 0.2808L0.2984 0.2939L0.3053 0.2726L0.2872 0.2595L0.3096 0.2595zM0.4431 0.2382L0.4500 0.2595L0.4724 0.2595L0.4543 0.2726L0.4612 0.2939L0.4431 0.2808L0.4250 0.2939L0.4319 0.2726L0.4138 0.2595L0.4362 0.2595zM0.5697 0.2382L0.5766 0.2595L0.5990 0.2595L0.5809 0.2726L0.5878 0.2939L0.5697 0.2808L0.5516 0.2939L0.5585 0.2726L0.5404 0.2595L0.5628 0.2595zM0.6963 0.2382L0.7032 0.2595L0.7256 0.2595L0.7075 0.2726L0.7144 0.2939L0.6963 0.2808L0.6782 0.2939L0.6851 0.2726L0.6670 0.2595L0.6894 0.2595zM0.1266 0.2920L0.1335 0.3133L0.1559 0.3133L0.1378 0.3264L0.1447 0.3477L0.1266 0.3346L0.1085 0.3477L0.1154 0.3264L0.0973 0.3133L0.1197 0.3133zM0.2532 0.2920L0.2601 0.3133L0.2825 0.3133L0.2644 0.3264L0.2713 0.3477L0.2532 0.3346L0.2351 0.3477L0.2420 0.3264L0.2239 0.3133L0.2463 0.3133zM0.3798 0.2920L0.3867 0.3133L0.4091 0.3133L0.3910 0.3264L0.3979 0.3477L0.3798 0.3346L0.3617 0.3477L0.3686 0.3264L0.3505 0.3133L0.3729 0.3133zM0.5064 0.2920L0.5133 0.3133L0.5357 0.3133L0.5176 0.3264L0.5245 0.3477L0.5064 0.3346L0.4883 0.3477L0.4952 0.3264L0.4771 0.3133L0.4995 0.3133zM0.6330 0.2920L0.6399 0.3133L0.6623 0.3133L0.6442 0.3264L0.6511 0.3477L0.6330 0.3346L0.6149 0.3477L0.6218 0.3264L0.6037 0.3133L0.6261 0.3133zM0.0633 0.3458L0.0702 0.3671L0.0926 0.3671L0.0745 0.3802L0.0814 0.4015L0.0633 0.3884L0.0452 0.4015L0.0521 0.3802L0.0340 0.3671L0.0564 0.3671zM0.1899 0.3458L0.1968 0.3671L0.2192 0.3671L0.2011 0.3802L0.2080 0.4015L0.1899 0.3884L0.1718 0.4015L0.1787 0.3802L0.1606 0.3671L0.1830 0.3671zM0.3165 0.3458L0.3234 0.3671L0.3458 0.3671L0.3277 0.3802L0.3346 0.4015L0.3165 0.3884L0.2984 0.4015L0.3053 0.3802L0.2872 0.3671L0.3096 0.3671zM0.4431 0.3458L0.4500 0.3671L0.4724 0.3671L0.4543 0.3802L0.4612 0.4015L0.4431 0.3884L0.4250 0.4015L0.4319 0.3802L0.4138 0.3671L0.4362 0.3671zM0.5697 0.3458L0.5766 0.3671L0.5990 0.3671L0.5809 0.3802L0.5878 0.4015L0.5697 0.3884L0.5516 0.4015L0.5585 0.3802L0.5404 0.3671L0.5628 0.3671zM0.6963 0.3458L0.7032 0.3671L0.7256 0.3671L0.7075 0.3802L0.7144 0.4015L0.6963 0.3884L0.6782 0.4015L0.6851 0.3802L0.6670 0.3671L0.6894 0.3671zM0.1266 0.3996L0.1335 0.4209L0.1559 0.4209L0.1378 0.4340L0.1447 0.4553L0.1266 0.4422L0.1085 0.4553L0.1154 0.4340L0.0973 0.4209L0.1197 0.4209zM0.2532 0.3996L0.2601 0.4209L0.2825 0.4209L0.2644 0.4340L0.2713 0.4553L0.2532 0.4422L0.2351 0.4553L0.2420 0.4340L0.2239 0.4209L0.2463 0.4209zM0.3798 0.3996L0.3867 0.4209L0.4091 0.4209L0.3910 0.4340L0.3979 0.4553L0.3798 0.4422L0.3617 0.4553L0.3686 0.4340L0.3505 0.4209L0.3729 0.4209zM0.5064 0.3996L0.5133 0.4209L0.5357 0.4209L0.5176 0.4340L0.5245 0.4553L0.5064 0.4422L0.4883 0.4553L0.4952 0.4340L0.4771 0.4209L0.4995 0.4209zM0.6330 0.3996L0.6399 0.4209L0.6623 0.4209L0.6442 0.4340L0.6511 0.4553L0.6330 0.4422L0.6149 0.4553L0.6218 0.4340L0.6037 0.4209L0.6261 0.4209zM0.0633 0.4534L0.0702 0.4747L0.0926 0.4747L0.0745 0.4878L0.0814 0.5091L0.0633 0.4960L0.0452 0.5091L0.0521 0.4878L0.0340 0.4747L0.0564 0.4747zM0.1899 0.4534L0.1968 0.4747L0.2192 0.4747L0.2011 0.4878L0.2080 0.5091L0.1899 0.4960L0.1718 0.5091L0.1787 0.4878L0.1606 0.4747L0.1830 0.4747zM0.3165 0.4534L0.3234 0.4747L0.3458 0.4747L0.3277 0.4878L0.3346 0.5091L0.3165 0.4960L0.2984 0.5091L0.3053 0.4878L0.2872 0.4747L0.3096 0.4747zM0.4431 0.4534L0.4500 0.4747L0.4724 0.4747L0.4543 0.4878L0.4612 0.5091L0.4431 0.4960L0.4250 0.5091L0.4319 0.4878L0.4138 0.4747L0.4362 0.4747zM0.5697 0.4534L0.5766 0.4747L0.5990 0.4747L0.5809 0.4878L0.5878 0.5091L0.5697 0.4960L0.5516 0.5091L0.5585 0.4878L0.5404 0.4747L0.5628 0.4747zM0.6963 0.4534L0.7032 0.4747L0.7256 0.4747L0.7075 0.4878L0.7144 0.5091L0.6963 0.4960L0.6782 0.5091L0.6851 0.4878L0.6670 0.4747L0.6894 0.4747z" fill="#FFFFFF"></path><path d="M0 0h1.9v1H0z" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg></span><span style="flex-grow: 1; min-width: 0"><span style="display: block; font-size: 18px; line-height: 22px; font-weight: 400">New York</span><span style="display: block; font-size: 16px; line-height: 19px; color: #565c65">Nov 2–5</span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005ea2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-left: 4px"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></button>
+          <button onClick="{{ openTk }}" class="row" style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; align-items: center; gap: 14px; height: 72px"><span style="width: 40px; display: flex; justify-content: center; flex-shrink: 0"><svg role="img" aria-label="Flag of Japan" width="40" height="26.7" viewBox="0 0 30 20" style="display: block; border-radius: 3px; flex-shrink: 0"><path d="M0 0h30v20H0z" fill="#FFFFFF"></path><circle cx="15" cy="10" r="6" fill="#BC002D"></circle><path d="M0 0h30v20H0z" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg></span><span style="flex-grow: 1; min-width: 0"><span style="display: block; font-size: 18px; line-height: 22px; font-weight: 400">Tokyo</span><span style="display: block; font-size: 16px; line-height: 19px; color: #565c65">Aug 8–12</span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005ea2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-left: 4px"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></button>
+        </div>
+      </sc-if>
+    </sc-if>
+    <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+      <div class="rise" style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 0 16px">
+        <div style="font-size: 18px; color: #565c65">No trips yet</div>
+        <div style="width: 100%"><button onClick="{{ goNew }}" class="sq16 press btn" style="height: 54px; flex-shrink: 0; background: #005ea2; color: #ffffff; font-size: 18px; font-weight: 700">New trip</button></div>
+      </div>
+    </sc-if>
+    <nav style="margin-top: auto; flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px 8px 30px; position: relative; z-index: 1; background: #162e51"><a href="Home.dc.html" style="height: 49px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #a9aeb1; font-size: 11px; font-weight: 400"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M3 11l9-7.500 9 7.500v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a><a href="Trips.dc.html" aria-current="page" style="height: 49px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #ffffff; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M21 12c0-.8-.7-1.500-1.500-1.500H14L10 4H8l2 6.500H6L4 8H3l1 4-1 4h1l2-2.500h4L8 20h2l4-6.500h5.500c.8 0 1.500-.7 1.500-1.500z"></path></svg>Trips</a><a href="Activity.dc.html" style="height: 49px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #a9aeb1; font-size: 11px; font-weight: 400"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.500 2"></path></svg>Activity</a><a href="Settings.dc.html" style="height: 49px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #a9aeb1; font-size: 11px; font-weight: 400"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 21c0-4 3.500-6 7.500-6s7.500 2 7.500 6"></path></svg>Profile</a><span aria-hidden="true" style="position: absolute; left: 128px; bottom: 8px; width: 134px; height: 5px; border-radius: 3px; background: #ffffff"></span></nav>
+  </div>
+  </sc-if>
+  <sc-if value="{{ at.ny }}" hint-placeholder-val="{{ false }}">
+  <div style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; position: relative">
+  <div style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; height: 56px; padding: 0 10px; flex-shrink: 0; background: #162e51; color: #ffffff">
+    <button onClick="{{ goList }}" aria-label="Back" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <div style="text-align: center; font-size: 18px; font-weight: 700">Past trip</div>
+    <span></span>
+  </div>
+    <div class="rise" style="margin: 16px 16px 0">
+      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700">New York</h1>
+      <div style="font-size: 18px; color: #565c65">Nov 2–5</div>
+    </div>
+    <div class="rise" style="margin: 24px 16px 0; animation-delay: 60ms; "><div style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 54px; font-size: 18px"><span style="color: #565c65">Flight</span><span style="font-weight: 400; white-space: nowrap">PDX to JFK, 1124</span></div><div style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 54px; font-size: 18px"><span style="color: #565c65">Airport security</span><span style="font-weight: 400; white-space: nowrap">Passed Nov 2</span></div></div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ at.tk }}" hint-placeholder-val="{{ false }}">
+  <div style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; position: relative">
+  <div style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; height: 56px; padding: 0 10px; flex-shrink: 0; background: #162e51; color: #ffffff">
+    <button onClick="{{ goList }}" aria-label="Back" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <div style="text-align: center; font-size: 18px; font-weight: 700">Past trip</div>
+    <span></span>
+  </div>
+    <div class="rise" style="margin: 16px 16px 0">
+      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700">Tokyo</h1>
+      <div style="font-size: 18px; color: #565c65">Aug 8–12</div>
+    </div>
+    <div class="rise" style="margin: 24px 16px 0; animation-delay: 60ms; "><div style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 54px; font-size: 18px"><span style="color: #565c65">Flight</span><span style="font-weight: 400; white-space: nowrap">PDX to HND, 68</span></div><div style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 54px; font-size: 18px"><span style="color: #565c65">Airport security</span><span style="font-weight: 400; white-space: nowrap">Passed Aug 8</span></div><div style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 54px; font-size: 18px"><span style="color: #565c65">U.S. border</span><span style="font-weight: 400; white-space: nowrap">Passed Aug 12</span></div></div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ at.new }}" hint-placeholder-val="{{ false }}">
+  <div style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; position: relative">
+<sc-if value="{{ fromList }}" hint-placeholder-val="{{ false }}">  <div style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; height: 56px; padding: 0 10px; flex-shrink: 0; background: #162e51; color: #ffffff">
+    <button onClick="{{ goList }}" aria-label="Back" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <div style="text-align: center; font-size: 18px; font-weight: 700">New trip</div>
+    <span></span>
+  </div></sc-if>
+    <sc-if value="{{ fromHome }}" hint-placeholder-val="{{ true }}">  <div style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; height: 56px; padding: 0 10px; flex-shrink: 0; background: #162e51; color: #ffffff">
+    <a href="Home.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <div style="text-align: center; font-size: 18px; font-weight: 700">New trip</div>
+    <span></span>
+  </div></sc-if>
+    <div class="rise" style="margin: 20px 16px 0; animation-delay: 40ms; "><label style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 54px; font-size: 18px"><span style="color: #565c65">From</span><select value="{{ origin }}" onChange="{{ set_origin }}"><option value="PDX">Portland (PDX)</option><option value="SEA">Seattle (SEA)</option><option value="SFO">San Francisco (SFO)</option></select></label><label style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 54px; font-size: 18px"><span style="color: #565c65">To</span><select value="{{ dest }}" onChange="{{ set_dest }}"><option value="LHR">London (LHR)</option><option value="HND">Tokyo (HND)</option><option value="FCO">Rome (FCO)</option><option value="DUB">Dublin (DUB)</option></select></label><label style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 54px; font-size: 18px"><span style="color: #565c65">Leaving</span><input type="date" min="2026-12-19" value="{{ leave }}" onChange="{{ set_leave }}"></label><label style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 54px; font-size: 18px"><span style="color: #565c65">Returning</span><input type="date" min="2026-12-19" value="{{ ret }}" onChange="{{ set_ret }}"></label><label style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 54px; font-size: 18px"><span style="color: #565c65">Flight</span><input type="text" inputmode="numeric" maxlength="4" value="{{ flight }}" onChange="{{ set_flight }}"></label></div>
+    <div role="alert" style="min-height: 20px; margin: 12px 16px 0; font-size: 16px; color: #b50909">{{ problem }}</div>
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 0 16px 40px">
+    <button onClick="{{ goTravelers }}" disabled="{{ invalid }}" class="sq16 press btn" style="height: 54px; flex-shrink: 0; background: {{ nextBg }}; color: {{ nextFg }}; font-size: 18px; font-weight: 700">Continue</button>
+  </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ at.travelers }}" hint-placeholder-val="{{ false }}">
+  <div style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; position: relative">
+  <div style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; height: 56px; padding: 0 10px; flex-shrink: 0; background: #162e51; color: #ffffff">
+    <button onClick="{{ goNewBack }}" aria-label="Back" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <div style="text-align: center; font-size: 18px; font-weight: 700">Travelers</div>
+    <span></span>
+  </div>
+    <div class="rise" style="margin: 24px 16px 0">
+      <div style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; align-items: center; gap: 14px; height: 64px"><span style="width: 40px; display: flex; justify-content: center; flex-shrink: 0"><img src="/_blob/bf91ad7b11544395c9fdf4bc44f00510" alt="" style="width: 44px; height: 44px; border-radius: 22px; object-fit: cover; flex-shrink: 0"></span><span style="flex-grow: 1; min-width: 0"><span style="display: block; font-size: 18px; line-height: 22px; font-weight: 400">Maya Carter</span></span></div>
+      <sc-if value="{{ two }}" hint-placeholder-val="{{ false }}"><div style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; align-items: center; gap: 14px; height: 64px"><span style="width: 40px; display: flex; justify-content: center; flex-shrink: 0"><img src="/_blob/7a765cade0b9a0a8130d4bcb8015469e" alt="" style="width: 30px; height: 43px; border-radius: 2px 4px 4px 2px; display: block"></span><span style="flex-grow: 1; min-width: 0"><span style="display: block; font-size: 18px; line-height: 22px; font-weight: 400">Daniel Carter</span></span></div></sc-if>
+      <sc-if value="{{ one }}" hint-placeholder-val="{{ true }}"><button onClick="{{ addTraveler }}" class="row" style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; align-items: center; gap: 14px; height: 64px"><span style="width: 40px; display: flex; justify-content: center; flex-shrink: 0"><span style="color: #005ea2; display: flex"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 5v14M5 12h14"></path></svg></span></span><span style="flex-grow: 1; min-width: 0"><span style="display: block; font-size: 18px; line-height: 22px; font-weight: 400">Add a traveler</span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005ea2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-left: 4px"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></button></sc-if>
+    </div>
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 0 16px 40px">
+    <button onClick="{{ goVerify }}" class="sq16 press btn" style="height: 54px; flex-shrink: 0; background: #005ea2; color: #ffffff; font-size: 18px; font-weight: 700">Verify trip</button>
+  </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ at.read }}" hint-placeholder-val="{{ false }}">
+  <div style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; position: relative">
+  <div style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; height: 56px; padding: 0 10px; flex-shrink: 0; background: #162e51; color: #ffffff">
+    <button onClick="{{ cancelRead }}" aria-label="Cancel" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <div style="text-align: center; font-size: 18px; font-weight: 700">Add passport</div>
+    <span></span>
+  </div>
+    <h1 class="rise" style="margin: 32px 32px 0; text-align: center; font-size: 28px; line-height: 34px; font-weight: 700">{{ readTitle }}</h1>
+    <div class="rise" style="display: flex; justify-content: center; margin-top: 48px"><img src="/_blob/7a765cade0b9a0a8130d4bcb8015469e" alt="" style="width: 180px; height: 256px; border-radius: 2px 4px 4px 2px; display: block"></div>
+    <div style="margin: 40px 40px 0; height: 6px; border-radius: 3px; background: #dfe1e2; overflow: hidden"><div class="fill" style="height: 6px; background: #005ea2"></div></div>
+    <div style="margin-top: auto; height: 94px; padding: 0 16px">
+      <sc-if value="{{ readDone }}" hint-placeholder-val="{{ false }}"><div class="rise"><button onClick="{{ finishRead }}" class="sq16 press btn" style="height: 54px; flex-shrink: 0; background: #005ea2; color: #ffffff; font-size: 18px; font-weight: 700">Done</button></div></sc-if>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ at.verify }}" hint-placeholder-val="{{ false }}">
+  <div style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; position: relative">
+  <div style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; height: 56px; padding: 0 10px; flex-shrink: 0; background: #162e51; color: #ffffff">
+    <button onClick="{{ cancelVerify }}" aria-label="Cancel" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <div style="text-align: center; font-size: 18px; font-weight: 700">Trip check</div>
+    <span></span>
+  </div>
+    <h1 class="rise" aria-live="polite" style="margin: 96px 32px 0; text-align: center; font-size: 28px; line-height: 34px; font-weight: 700">{{ verifyTitle }}</h1>
+    <div style="min-height: 20px; margin: 8px 32px 0; text-align: center; font-size: 16px; color: #565c65">{{ verifySub }}</div>
+    <div style="margin: 28px 16px 0">
+      <sc-for list="{{ checks }}" as="c" hint-placeholder-count="3">
+        <div style="background: #ffffff; padding: 0 16px; margin-bottom: 8px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; height: 62px; ">
+          <span style="font-size: 18px; font-weight: 400; color: {{ c.ink }}">{{ c.label }}</span>
+          <span style="position: relative; width: 26px; height: 26px">
+            <span class="spin" style="position: absolute; left: 2px; top: 2px; border-radius: 11px; border: 3px solid #D8D8DE; border-top-color: #005ea2; box-sizing: border-box; width: 22px; height: 22px; opacity: {{ c.spin }}"></span>
+            <span style="position: absolute; inset: 0; border-radius: 13px; background: #008817; display: flex; align-items: center; justify-content: center; opacity: {{ c.tick }}; transform: {{ c.pop }}; transition: opacity 160ms ease, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></span>
+          </span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top: auto; height: 94px; padding: 0 16px">
+      <sc-if value="{{ verified }}" hint-placeholder-val="{{ false }}"><div class="rise"><button onClick="{{ finishTrip }}" class="sq16 press btn" style="height: 54px; flex-shrink: 0; background: #005ea2; color: #ffffff; font-size: 18px; font-weight: 700">Done</button></div></sc-if>
+    </div>
+  </div>
+  </sc-if>
+  <div aria-hidden="true" style="position: absolute; left: 128px; bottom: 8px; width: 134px; height: 5px; border-radius: 3px; background: #1b1b1b"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'verify', fromList: false, added: [], two: false, origin: 'PDX', dest: 'LHR', leave: '2027-02-12', ret: '2027-02-19', flight: '1306', step: 0, readBack: 'travelers', readDone: false };
+  }
+  componentDidMount() { if (this.state.screen === 'verify') this.verify(); }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.reader); }
+  go(screen, more) { clearInterval(this.timer); this.setState(Object.assign({ screen }, more || {})); }
+  verify() {
+    clearInterval(this.timer);
+    this.setState({ screen: 'verify', step: 0 });
+    this.timer = setInterval(() => {
+      if (this.state.step >= 3) clearInterval(this.timer);
+      else this.setState({ step: this.state.step + 1 });
+    }, 1100);
+  }
+  beginRead(back) {
+    clearTimeout(this.reader);
+    this.setState({ screen: 'read', readBack: back, readDone: false });
+    this.reader = setTimeout(() => this.setState({ readDone: true }), 2400);
+  }
+  day(iso) {
+    const p = iso.split('-');
+    return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][p[1] - 1] + ' ' + Number(p[2]);
+  }
+  range(a, b) {
+    const x = this.day(a), y = this.day(b);
+    return x.slice(0, 3) === y.slice(0, 3) && a.slice(0, 4) === b.slice(0, 4) ? x + '–' + y.slice(4) : x + ' – ' + y;
+  }
+  renderVals() {
+    const s = this.state;
+    const at = {}; ["list", "ny", "tk", "new", "travelers", "read", "verify"].forEach((n) => { at[n] = this.state.screen === n; });
+    const empty = false;
+    const problem = !s.leave || !s.ret ? 'Choose both dates' : (s.leave <= '2026-12-18' ? 'Choose a day after today' : (s.ret < s.leave ? 'You return before you leave' : (!/^[0-9]+$/.test(s.flight) ? 'Enter your flight number' : '')));
+    const places = {"LHR": ["London", "Gb"], "HND": ["Tokyo", "Jp"], "FCO": ["Rome", "It"], "DUB": ["Dublin", "Ie"]};
+    const set = (key) => (event) => this.setState({ [key]: event.target.value });
+    const step = s.step;
+    return {
+      at,
+      fromList: s.fromList, fromHome: !s.fromList,
+      booked: !empty,
+      hasUpcoming: !empty || s.added.length > 0,
+      isEmpty: empty && s.added.length === 0,
+      added: s.added.map((t, i) => Object.assign({ line: empty && i === 0 ? 'transparent' : '#dfe1e2' }, t)),
+      goList: () => this.go('list'),
+      goNew: () => this.go('new', { fromList: true }),
+      goNewBack: () => this.go('new'),
+      goTravelers: () => { if (!problem) this.go('travelers'); },
+      openNy: () => this.go('ny'),
+      openTk: () => this.go('tk'),
+      origin: s.origin, dest: s.dest, leave: s.leave, ret: s.ret, flight: s.flight,
+      set_origin: set('origin'), set_dest: set('dest'), set_leave: set('leave'), set_ret: set('ret'), set_flight: set('flight'),
+      problem, invalid: !!problem,
+      nextBg: problem ? '#dfe1e2' : '#005ea2', nextFg: problem ? '#565c65' : '#ffffff',
+      one: !s.two, two: s.two,
+      addTraveler: () => this.beginRead('travelers'),
+      cancelRead: () => { clearTimeout(this.reader); this.go(s.readBack); },
+      finishRead: () => this.go(s.readBack, { two: true }),
+      readDone: s.readDone,
+      readTitle: s.readDone ? 'Passport added' : 'Hold your iPhone to their passport',
+      goVerify: () => this.verify(),
+      cancelVerify: () => this.go('travelers'),
+      verified: step >= 3,
+      verifyTitle: step >= 3 ? "You're cleared to fly" : 'Verifying',
+      verifySub: step >= 3 ? 'Your airport pass opens ' + this.day(s.leave) : '',
+      checks: ['Passport chip', 'Face match', 'Flight ' + s.flight].map((label, i) => ({
+        label,
+        line: i === 2 ? 'transparent' : '#dfe1e2',
+        ink: i <= step ? '#1b1b1b' : '#565c65',
+        spin: i === step ? 1 : 0,
+        tick: i < step ? 1 : 0,
+        pop: i < step ? 'scale(1)' : 'scale(0.5)'
+      })),
+      finishTrip: () => {
+        const p = places[s.dest];
+        const trip = { city: p[0], dates: this.range(s.leave, s.ret), isGb: p[1] === 'Gb', isJp: p[1] === 'Jp', isIt: p[1] === 'It', isIe: p[1] === 'Ie' };
+        this.go('list', { added: s.added.concat([trip]), fromList: false });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap">
+<style>
+.quiet{position:absolute;height:44px;border:0;background:transparent;color:#005ea2;font-size:17px;font-weight:600;opacity:0;pointer-events:none}
+.quiet:focus-visible{opacity:1}
+body{margin:0;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+a{text-decoration:none}
+button:active{opacity:0.75}
+.sq12{border-radius:8px;clip-path:shape(from 12.80px 0px, hline to calc(100% - 12.80px), curve by 8.43px 0.87px with 4.48px 0px / 6.72px 0px, arc by 3.50px 3.50px of 8.00px cw small, curve by 0.87px 8.43px with 0.87px 1.71px / 0.87px 3.95px, vline to calc(100% - 12.80px), curve by -0.87px 8.43px with 0px 4.48px / 0px 6.72px, arc by -3.50px 3.50px of 8.00px cw small, curve by -8.43px 0.87px with -1.71px 0.87px / -3.95px 0.87px, hline to 12.80px, curve by -8.43px -0.87px with -4.48px 0px / -6.72px 0px, arc by -3.50px -3.50px of 8.00px cw small, curve by -0.87px -8.43px with -0.87px -1.71px / -0.87px -3.95px, vline to 12.80px, curve by 0.87px -8.43px with 0px -4.48px / 0px -6.72px, arc by 3.50px -3.50px of 8.00px cw small, curve by 8.43px -0.87px with 1.71px -0.87px / 3.95px -0.87px, close)}
+.sq16{border-radius:8px;clip-path:shape(from 12.80px 0px, hline to calc(100% - 12.80px), curve by 8.43px 0.87px with 4.48px 0px / 6.72px 0px, arc by 3.50px 3.50px of 8.00px cw small, curve by 0.87px 8.43px with 0.87px 1.71px / 0.87px 3.95px, vline to calc(100% - 12.80px), curve by -0.87px 8.43px with 0px 4.48px / 0px 6.72px, arc by -3.50px 3.50px of 8.00px cw small, curve by -8.43px 0.87px with -1.71px 0.87px / -3.95px 0.87px, hline to 12.80px, curve by -8.43px -0.87px with -4.48px 0px / -6.72px 0px, arc by -3.50px -3.50px of 8.00px cw small, curve by -0.87px -8.43px with -0.87px -1.71px / -0.87px -3.95px, vline to 12.80px, curve by 0.87px -8.43px with 0px -4.48px / 0px -6.72px, arc by 3.50px -3.50px of 8.00px cw small, curve by 8.43px -0.87px with 1.71px -0.87px / 3.95px -0.87px, close)}
+.sq18{border-radius:8px;clip-path:shape(from 12.80px 0px, hline to calc(100% - 12.80px), curve by 8.43px 0.87px with 4.48px 0px / 6.72px 0px, arc by 3.50px 3.50px of 8.00px cw small, curve by 0.87px 8.43px with 0.87px 1.71px / 0.87px 3.95px, vline to calc(100% - 12.80px), curve by -0.87px 8.43px with 0px 4.48px / 0px 6.72px, arc by -3.50px 3.50px of 8.00px cw small, curve by -8.43px 0.87px with -1.71px 0.87px / -3.95px 0.87px, hline to 12.80px, curve by -8.43px -0.87px with -4.48px 0px / -6.72px 0px, arc by -3.50px -3.50px of 8.00px cw small, curve by -0.87px -8.43px with -0.87px -1.71px / -0.87px -3.95px, vline to 12.80px, curve by 0.87px -8.43px with 0px -4.48px / 0px -6.72px, arc by 3.50px -3.50px of 8.00px cw small, curve by 8.43px -0.87px with 1.71px -0.87px / 3.95px -0.87px, close)}
+.sq22{border-radius:12px;clip-path:shape(from 19.20px 0px, hline to calc(100% - 19.20px), curve by 12.65px 1.31px with 6.72px 0px / 10.08px 0px, arc by 5.24px 5.24px of 12.00px cw small, curve by 1.31px 12.65px with 1.31px 2.57px / 1.31px 5.93px, vline to calc(100% - 19.20px), curve by -1.31px 12.65px with 0px 6.72px / 0px 10.08px, arc by -5.24px 5.24px of 12.00px cw small, curve by -12.65px 1.31px with -2.57px 1.31px / -5.93px 1.31px, hline to 19.20px, curve by -12.65px -1.31px with -6.72px 0px / -10.08px 0px, arc by -5.24px -5.24px of 12.00px cw small, curve by -1.31px -12.65px with -1.31px -2.57px / -1.31px -5.93px, vline to 19.20px, curve by 1.31px -12.65px with 0px -6.72px / 0px -10.08px, arc by 5.24px -5.24px of 12.00px cw small, curve by 12.65px -1.31px with 2.57px -1.31px / 5.93px -1.31px, close)}
+.sq14:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+@media (prefers-reduced-motion: reduce){*{transition-duration:0.01ms !important;transition-delay:0ms !important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; display: flex; flex-direction: column; background: #f0f0f0; color: #1b1b1b; font-family: 'Public Sans', -apple-system, system-ui, sans-serif; overflow: hidden">
+  <div style="position: absolute; left: 0; right: 0; top: 0; height: 110px; background: #162e51; color: #ffffff"><div style="position: absolute; left: 14px; top: 58px; height: 46px; display: flex; align-items: center; gap: 10px"><img src="/_blob/aba264bad77e48e6a7a64f589288b96e" alt="Coat of arms of the United States" style="width: 34px; height: 34px; flex-shrink: 0"><h1 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700">U.S. Digital ID</h1></div></div>
+  <sc-if value="{{ waiting }}" hint-placeholder-val="{{ true }}">
+    <img src="/_blob/7a765cade0b9a0a8130d4bcb8015469e" alt="" style="position: absolute; left: 91px; top: 192px; width: 208px; height: 295px">
+  </sc-if>
+  <canvas ref="{{ attach }}" role="img" aria-label="Maya Carter's passport book" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerCancel="{{ cancel }}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; cursor: pointer; touch-action: none"></canvas>
+
+  <div aria-hidden="true" style="position: relative; height: 54px; flex-shrink: 0; background: #162e51; color: #ffffff; pointer-events: none">
+    <div style="position: absolute; left: 36px; top: 17px; font-size: 18px; line-height: 22px; font-family: -apple-system, system-ui, sans-serif; font-weight: 600">9:41</div>
+    <div style="position: absolute; left: 134px; top: 11px; width: 122px; height: 35px; border-radius: 18px; background: #000000"></div>
+    <svg width="70" height="14" viewBox="0 0 70 14" fill="#ffffff" style="position: absolute; right: 28px; top: 21px"><path d="M0 9h3v4H0zM5 6.5h3V13H5zM10 4h3v9h-3zM15 1h3v12h-3zM31 13l-2.600-3.100a4 4 0 0 1 5.200 0zM25.500 6.600a8.500 8.500 0 0 1 11 0l-1.700 2a6 6 0 0 0-7.600 0zM22.500 3a13 13 0 0 1 17 0l-1.600 2a10.500 10.500 0 0 0-13.800 0z"></path><rect x="43.500" y="1.500" width="22" height="11" rx="3.500" fill="none" stroke="#1b1b1b" opacity="0.45"></rect><rect x="45.500" y="3.500" width="18" height="7" rx="2"></rect><path d="M67 5v4a2.200 2.200 0 0 0 0-4z" opacity="0.5"></path></svg>
+  </div>
+
+  <button ref="{{ closeRef }}" onClick="{{ toggle }}" style="visibility: {{ closeVis }}; position: absolute; right: 12px; top: 57px; height: 44px; padding: 0 12px; border: 0; background: transparent; color: #ffffff; font-size: 18px; font-weight: 700; opacity: {{ closeShow }}; pointer-events: {{ closeEvents }}; transition: opacity 360ms ease {{ closeDelay }}, visibility 0s linear {{ closeDelay }}">Close</button>
+
+  <button class="quiet" onClick="{{ showPage }}" style="visibility: {{ closeVis }}; left: 105px; top: 724px; width: 180px">Photo page details</button>
+
+  <div style="opacity: {{ chrome }}; visibility: {{ chromeVis }}; pointer-events: {{ chromeEvents }}; transition: opacity 360ms ease, visibility 360ms">
+    <button class="quiet" onClick="{{ toggle }}" style="left: 105px; top: 546px; width: 180px">Open passport</button>
+    <a href="Trip.dc.html" style="position: absolute; left: 16px; right: 16px; top: 598px; height: 80px; padding: 0 16px; background: #ffffff; border-radius: 8px; display: flex; align-items: center; gap: 12px; color: #1b1b1b; text-decoration: none"><span style="flex-grow: 1"><span style="display: block; font-size: 18px; line-height: 24px; font-weight: 700">Paris</span><span style="display: block; font-size: 16px; line-height: 24px; color: #565c65">Today, 12:40 PM</span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005ea2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-left: 4px"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></a>
+    <a href="Pass.dc.html" class="sq16" style="position: absolute; left: 16px; right: 16px; top: 690px; height: 54px; background: #005ea2; display: flex; justify-content: center; align-items: center; font-size: 18px; font-weight: 700; color: #ffffff; text-decoration: none">Airport pass</a>
+
+    <div style="position: absolute; left: 0; right: 0; bottom: 0"><nav style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px 8px 30px; position: relative; z-index: 1; background: #162e51"><a href="Home.dc.html" aria-current="page" style="height: 49px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #ffffff; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M3 11l9-7.500 9 7.500v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a><a href="Trips.dc.html" style="height: 49px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #a9aeb1; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M21 12c0-.8-.7-1.500-1.500-1.500H14L10 4H8l2 6.500H6L4 8H3l1 4-1 4h1l2-2.500h4L8 20h2l4-6.500h5.500c.8 0 1.500-.7 1.500-1.500z"></path></svg>Trips</a><a href="Activity.dc.html" style="height: 49px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #a9aeb1; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.500 2"></path></svg>Activity</a><a href="Settings.dc.html" style="height: 49px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #a9aeb1; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 21c0-4 3.500-6 7.500-6s7.500 2 7.500 6"></path></svg>Profile</a><span aria-hidden="true" style="position: absolute; left: 128px; bottom: 8px; width: 134px; height: 5px; border-radius: 3px; background: #ffffff"></span></nav></div>
+  </div>
+
+  <sc-if value="{{ page }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="Photo page" style="position: absolute; left: 0; right: 0; top: 54px; bottom: 20px; background: #f0f0f0; display: flex; flex-direction: column; z-index: 3">
+      <div style="display: flex; justify-content: space-between; align-items: center; height: 56px; padding: 0 8px 0 16px; background: #162e51; color: #ffffff">
+        <span style="font-size: 20px; font-weight: 700">Photo page</span>
+        <button onClick="{{ hidePage }}" style="height: 44px; padding: 0 12px; border: 0; background: transparent; color: #ffffff; font-size: 18px; font-weight: 700">Done</button>
+      </div>
+      <button aria-label="Zoom the photo page" onClick="{{ pageKey }}" onPointerDown="{{ pageDown }}" onPointerMove="{{ pageMoveBy }}" onPointerUp="{{ pageUp }}" style="position: relative; width: 390px; height: 275px; margin-top: 4px; flex-shrink: 0; overflow: hidden; border: 0; padding: 0; background: #ffffff; touch-action: none">
+        <img src="/_blob/26073af97f308402480bb857ffe9e391" alt="Your passport photo page" draggable="false" style="position: absolute; left: 0; top: 0; width: 390px; height: 275px; transform-origin: 0 0; transform: {{ pageTransform }}; transition: {{ pageMove }}">
+      </button>
+      <div style="margin: 16px 16px 0; padding: 0 16px; background: #ffffff; border-radius: 8px"><div style="display: flex; justify-content: space-between; align-items: center; height: 48px; font-size: 18px"><span style="color: #565c65">Name</span><span>Maya Elena Carter</span></div><div style="display: flex; justify-content: space-between; align-items: center; height: 48px; font-size: 18px"><span style="color: #565c65">Number</span><span>A04826173</span></div><div style="display: flex; justify-content: space-between; align-items: center; height: 48px; font-size: 18px"><span style="color: #565c65">Born</span><span>Mar 14, 1994</span></div><div style="display: flex; justify-content: space-between; align-items: center; height: 48px; font-size: 18px"><span style="color: #565c65">Expires</span><span>Aug 2, 2033</span></div></div>
+    </div>
+  </sc-if>
+
+  <div aria-hidden="true" style="position: absolute; left: 128px; bottom: 8px; width: 134px; height: 5px; border-radius: 3px; background: #1b1b1b"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { ready: false, open: false, page: false, zoom: false, x: 0, y: 0 };
+    this.openRef = (el) => { this.openButton = el; };
+    this.closeRef = (el) => { this.closeButton = el; };
+    this.want = 0;
+    this.openT = 0;
+    this.turn = { yaw: 0, pitch: 0 };
+    this.attach = (el) => { if (el && el !== this.el) { this.el = el; this.start(el); } };
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.frame); clearTimeout(this.focusTimer); }
+
+  // Millimetres. 0 printed cover, 1 cloth, 2 page edges, 3 signature page, 4 photo page.
+  geometry() {
+    const W = 88, H = 125, T = 6.6, C = 0.9, R = 4, r = 0.5, BULGE = 1.7;
+    const group = () => ({ meshes: {} });
+    const mesh = (g, m) => g.meshes[m] || (g.meshes[m] = { pos: [], nrm: [], uv: [], idx: [] });
+    const vert = (g, m, p, n, uv) => { const s = mesh(g, m); s.pos.push(...p); s.nrm.push(...n); s.uv.push(...uv); return s.pos.length / 3 - 1; };
+    const tri = (g, m, a, b, c) => mesh(g, m).idx.push(a, b, c);
+    const outline = (x0, x1, y0, y1, rl, rr) => {
+      const pts = [];
+      for (const [cx, cy, rad, from] of [[x0 + rl, y0 + rl, rl, 180], [x1 - rr, y0 + rr, rr, 270], [x1 - rr, y1 - rr, rr, 0], [x0 + rl, y1 - rl, rl, 90]]) {
+        for (let i = 0; i <= 12; i++) {
+          const a = (from + (i / 12) * 90) * Math.PI / 180;
+          pts.push({ x: cx + rad * Math.cos(a), y: cy + rad * Math.sin(a), nx: Math.cos(a), ny: Math.sin(a) });
+        }
+      }
+      return pts;
+    };
+    const slab = (g, pts, z0, z1, top, bottom, side) => {
+      for (const [face, z, nz] of [[top, z1, 1], [bottom, z0, -1]]) {
+        const centre = vert(g, face.m, [0, 0, z], [0, 0, nz], face.uv(0, 0));
+        const ring = pts.map((p) => vert(g, face.m, [p.x, p.y, z], [0, 0, nz], face.uv(p.x, p.y)));
+        ring.forEach((v, i) => { const w = ring[(i + 1) % ring.length]; nz > 0 ? tri(g, face.m, centre, v, w) : tri(g, face.m, centre, w, v); });
+      }
+      pts.forEach((p, i) => {
+        const q = pts[(i + 1) % pts.length];
+        const a = vert(g, side, [p.x, p.y, z0], [p.nx, p.ny, 0], [0, 0]);
+        const b = vert(g, side, [q.x, q.y, z0], [q.nx, q.ny, 0], [0, 0]);
+        const c = vert(g, side, [q.x, q.y, z1], [q.nx, q.ny, 0], [0, 1]);
+        const d = vert(g, side, [p.x, p.y, z1], [p.nx, p.ny, 0], [0, 1]);
+        tri(g, side, a, b, c); tri(g, side, a, c, d);
+      });
+    };
+    const plain = (m) => ({ m, uv: () => [0, 0] });
+    const cover = outline(-W / 2, W / 2, -H / 2, H / 2, r, R);
+    const front = group(), body = group(), spine = group();
+    slab(front, cover, T / 2 - C, T / 2,
+      { m: 0, uv: (x, y) => [(x + W / 2) / W, (H / 2 - y) / H] },
+      { m: 3, uv: (x, y) => [(y + H / 2) / H, (W / 2 - x) / W] }, 1);
+    slab(body, cover, -T / 2, -T / 2 + C, plain(1), plain(1), 1);
+    const px0 = -W / 2 + 0.2, px1 = W / 2 - 1.1, py = H / 2 - 1.1;
+    slab(body, outline(px0, px1, -py, py, 0.2, R - 1), -T / 2 + C, T / 2 - C,
+      { m: 4, uv: (x, y) => [(y + py) / (py * 2), (x - px0) / (px1 - px0)] }, plain(2), 2);
+    const N = 18, x0 = -W / 2 + r;
+    const arc = [];
+    for (let i = 0; i <= N; i++) {
+      const t = (i / N) * Math.PI;
+      const nx = -Math.sin(t) / BULGE, nz = Math.cos(t) / (T / 2), len = Math.hypot(nx, nz);
+      arc.push({ x: x0 - (BULGE + r) * Math.sin(t), z: (T / 2) * Math.cos(t), nx: nx / len, nz: nz / len });
+    }
+    for (let i = 0; i < N; i++) {
+      const p = arc[i], q = arc[i + 1];
+      const a = vert(spine, 1, [p.x, -H / 2, p.z], [p.nx, 0, p.nz], [0, 0]);
+      const b = vert(spine, 1, [q.x, -H / 2, q.z], [q.nx, 0, q.nz], [0, 0]);
+      const c = vert(spine, 1, [q.x, H / 2, q.z], [q.nx, 0, q.nz], [0, 0]);
+      const d = vert(spine, 1, [p.x, H / 2, p.z], [p.nx, 0, p.nz], [0, 0]);
+      tri(spine, 1, a, c, b); tri(spine, 1, a, d, c);
+      for (const [y, ny] of [[H / 2, 1], [-H / 2, -1]]) {
+        const o = vert(spine, 1, [x0, y, 0], [0, ny, 0], [0, 0]);
+        const e = vert(spine, 1, [p.x, y, p.z], [0, ny, 0], [0, 0]);
+        const f = vert(spine, 1, [q.x, y, q.z], [0, ny, 0], [0, 0]);
+        ny > 0 ? tri(spine, 1, o, f, e) : tri(spine, 1, o, e, f);
+      }
+    }
+    return { front, body, spine, W, T, C };
+  }
+
+  start(canvas) {
+    const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true });
+    if (!gl) return;
+    const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\nprecision highp sampler2DShadow;\n' + src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
+    const link = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, compile(gl.VERTEX_SHADER, vs)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p)); return p; };
+
+    const VS = `
+      layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm; layout(location=2) in vec2 aUv;
+      uniform mat4 uModel, uView, uLight;
+      out vec3 vW, vO, vN; out vec2 vUv; out vec4 vL;
+      void main(){ vec4 w = uModel * vec4(aPos,1.0); vW = w.xyz; vO = aPos; vN = aNrm; vUv = aUv; vL = uLight * w; gl_Position = uView * w; }`;
+
+    const SHADOW = `
+      uniform sampler2DShadow uShadow;
+      float lit(vec4 L, float radius, float bias){
+        vec3 p = L.xyz / L.w * 0.5 + 0.5;
+        if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0 || p.z > 1.0) return 1.0;
+        float sum = 0.0;
+        float spin = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.28318;
+        for (int i = 0; i < 40; i++) {
+          float a = float(i) * 2.39996 + spin; float r = sqrt((float(i) + 0.5) / 40.0) * radius;
+          sum += texture(uShadow, vec3(p.xy + vec2(cos(a), sin(a)) * r, p.z - bias));
+        }
+        return sum / 40.0;
+      }`;
+
+    const FS = SHADOW + `
+      in vec3 vW, vO, vN; in vec2 vUv; in vec4 vL;
+      uniform mat4 uModel; uniform int uMat; uniform float uDist, uOpen;
+      uniform sampler2D uCover, uSign, uPhoto, uGrain;
+      out vec4 color;
+      vec3 toLinear(vec3 c){ return pow(c, vec3(2.2)); }
+      float foilAt(vec2 uv){ vec3 c = texture(uCover, uv).rgb; return smoothstep(0.04, 0.24, c.r - c.b); }
+      vec3 perturb(vec3 N, vec2 uv, vec3 t){
+        vec3 dp1 = dFdx(vW), dp2 = dFdy(vW); vec2 du1 = dFdx(uv), du2 = dFdy(uv);
+        vec3 a = cross(dp2, N), b = cross(N, dp1);
+        vec3 T = a * du1.x + b * du2.x, B = a * du1.y + b * du2.y;
+        float s = inversesqrt(max(max(dot(T,T), dot(B,B)), 1e-12));
+        return normalize(mat3(T * s, B * s, N) * t);
+      }
+      // a studio: soft ceiling-to-floor gradient with three softboxes
+      float box(vec3 R, vec3 c, float size, float rough){
+        float a = acos(clamp(dot(R, normalize(c)), -1.0, 1.0));
+        return 1.0 - smoothstep(size * (1.0 - 0.5 * rough) - 0.04, size + rough * 0.9 + 0.04, a);
+      }
+      vec3 studio(vec3 R, float rough){
+        vec3 sky = mix(vec3(0.07,0.065,0.062), vec3(0.50,0.53,0.58), smoothstep(-0.6, 0.9, R.y));
+        sky += vec3(1.0,0.96,0.9) * 3.2 * box(R, vec3(-0.66,0.42,0.62), 0.5, rough);
+        sky += vec3(0.8,0.87,1.0) * 1.5 * box(R, vec3(0.9,0.1,0.42), 0.22, rough);
+        sky += vec3(1.0,0.98,0.95) * 0.75 * box(R, vec3(0.05,0.28,1.0), 0.36, rough);
+        return sky;
+      }
+      float ggx(float NoH, float a){ float a2 = a * a; float d = NoH * NoH * (a2 - 1.0) + 1.0; return a2 / (3.14159 * d * d); }
+      vec3 neutral(vec3 c){
+        float x = min(c.r, min(c.g, c.b)); c -= x < 0.08 ? x - 6.25 * x * x : 0.04;
+        float peak = max(c.r, max(c.g, c.b)); if (peak < 0.76) return c;
+        float np = 1.0 - 0.0576 / (peak - 0.52); c *= np / peak;
+        return mix(c, vec3(np), 1.0 - 1.0 / (0.15 * (peak - np) + 1.0));
+      }
+      void main(){
+        vec3 nObj = normalize(vN);
+        float ao = 1.0;
+        if (uMat == 3 || uMat == 4) {
+          float d = vO.x + 43.5;
+          // paper is never quite flat
+          vec2 cockle = vec2(sin(vO.y * 0.083 + vO.x * 0.11) + 0.5 * sin(vO.y * 0.23 - vO.x * 0.05), sin(vO.x * 0.097 - vO.y * 0.06)) * 0.028;
+          nObj = normalize(nObj - vec3(0.5 * exp(-d / 4.5) * uOpen, 0.0, 0.0) + vec3(cockle, 0.0));
+          ao = mix(0.5, 1.0, smoothstep(0.0, 10.0, d));
+        }
+        vec3 N = normalize(mat3(uModel) * nObj);
+        vec3 V = normalize(vec3(0.0, 0.0, uDist) - vW);
+        vec3 albedo; float rough, metal = 0.0, coat = 0.0;
+        if (uMat == 0 || uMat == 1) {
+          vec2 gUv = (vO.xy + vO.z * vec2(0.6, 0.4)) / 11.0;
+          vec3 g = texture(uGrain, gUv).xyz * 2.0 - 1.0;
+          vec3 base = uMat == 0 ? texture(uCover, vUv).rgb : vec3(0.106,0.149,0.278);
+          if (uMat == 0) metal = foilAt(vUv);
+          N = perturb(N, gUv, normalize(vec3(g.xy * mix(0.75, 0.22, metal), 1.0)));
+          if (uMat == 0) {
+            vec2 e = vec2(1.6 / 1056.0, 1.6 / 1500.0);
+            vec2 slope = vec2(foilAt(vUv + vec2(e.x,0.0)) - foilAt(vUv - vec2(e.x,0.0)), foilAt(vUv + vec2(0.0,e.y)) - foilAt(vUv - vec2(0.0,e.y)));
+            N = perturb(N, vUv, normalize(vec3(slope * 0.55, 1.0)));
+          }
+          albedo = mix(toLinear(base) * (1.0 + g.x * 0.18), vec3(0.86,0.62,0.27), metal);
+          rough = mix(0.58, 0.30, metal);
+        } else if (uMat == 2) {
+          float leaf = sin(vO.z * 19.0) * 0.5 + 0.5;
+          albedo = toLinear(vec3(0.90,0.89,0.91)) * mix(0.72, 1.0, leaf);
+          ao = mix(0.62, 1.0, smoothstep(0.0, 1.1, 2.4 - abs(vO.z)));
+          rough = 0.85;
+        } else {
+          vec3 base = uMat == 3 ? texture(uSign, vUv, -0.6).rgb : texture(uPhoto, vUv, -0.6).rgb;
+          albedo = toLinear(base);
+          rough = uMat == 4 ? 0.55 : 0.82;
+          vec2 pUv = vO.xy / 17.0;
+          vec3 tooth = texture(uGrain, pUv).xyz * 2.0 - 1.0;
+          N = perturb(N, pUv, normalize(vec3(tooth.xy * (uMat == 4 ? 0.07 : 0.2), 1.0)));
+          coat = uMat == 4 ? 1.0 : 0.0;
+        }
+        float NoV = max(dot(N, V), 0.001);
+        vec3 F0 = mix(vec3(0.04), albedo, metal);
+        vec3 L = normalize(vec3(-0.36, 0.52, 0.78));
+        float shade = lit(vL, 0.004, 0.0022 + 0.004 * (1.0 - max(dot(normalize(mat3(uModel) * normalize(vN)), L), 0.0)));
+        float NoL = max(dot(N, L), 0.0);
+        vec3 H = normalize(L + V);
+        float a = rough * rough;
+        vec3 F = F0 + (1.0 - F0) * pow(1.0 - max(dot(V, H), 0.0), 5.0);
+        vec3 spec = ggx(max(dot(N, H), 0.0), a) * F / (4.0 * max(NoL * (1.0 - a) + a, NoV * (1.0 - a) + a) + 0.001);
+        vec3 diffuse = albedo * (1.0 - metal);
+        vec3 key = vec3(1.0, 0.955, 0.89) * 1.45;
+        vec3 c = (diffuse + spec * 3.14159) * key * NoL * shade;
+        c += diffuse * vec3(0.55,0.66,0.9) * 0.32 * max(dot(N, normalize(vec3(0.85,0.05,0.4))), 0.0);
+        c += diffuse * mix(vec3(0.30,0.28,0.27), vec3(0.62,0.66,0.74), N.y * 0.5 + 0.5) * 0.82 * mix(0.8, 1.0, shade);
+        vec4 q = rough * vec4(-1.0,-0.0275,-0.572,0.022) + vec4(1.0,0.0425,1.04,-0.04);
+        float k = min(q.x * q.x, exp2(-9.28 * NoV)) * q.x + q.y;
+        vec2 AB = vec2(-1.04, 1.04) * k + q.zw;
+        vec3 R = reflect(-V, N);
+        c += studio(R, rough) * (F0 * AB.x + AB.y) * mix(0.75, 1.0, shade) * (uMat < 2 ? mix(0.34, 1.0, metal) : 1.0);
+        if (uMat == 1 || (uMat == 0 && metal < 0.5)) c += vec3(0.045,0.065,0.13) * pow(1.0 - NoV, 3.0);
+        if (coat > 0.0) {
+          // the laminate over the photo page catches the softboxes
+          float fresnel = 0.04 + 0.96 * pow(1.0 - NoV, 5.0);
+          c = c * (1.0 - fresnel) + studio(R, 0.12) * fresnel * 0.9;
+        }
+        c *= ao;
+        if (uMat >= 2) c *= 0.68;
+        c = neutral(c * 1.04);
+        color = vec4(pow(c, vec3(1.0 / 2.2)), 1.0);
+      }`;
+
+    const BACK_VS = `
+      uniform mat4 uView, uLight; out vec4 vL; out vec2 vP;
+      void main(){ vec2 p = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0) * 320.0; vec4 w = vec4(p, -42.0, 1.0); vL = uLight * w; vP = p; gl_Position = uView * w; }`;
+    const BACK_FS = SHADOW + `
+      in vec4 vL; in vec2 vP; out vec4 color;
+      void main(){ float s = (1.0 - lit(vL, 0.09, 0.002)) * 0.13 * (1.0 - smoothstep(110.0, 200.0, length(vP))); color = vec4(vec3(0.07,0.09,0.17) * s, s); }`;
+    const DEPTH_VS = `layout(location=0) in vec3 aPos; uniform mat4 uModel, uLight; void main(){ gl_Position = uLight * uModel * vec4(aPos,1.0); }`;
+    const DEPTH_FS = `void main(){}`;
+
+    const main = link(VS, FS), back = link(BACK_VS, BACK_FS), depth = link(DEPTH_VS, DEPTH_FS);
+    const loc = (p, n) => gl.getUniformLocation(p, n);
+
+    const geo = this.geometry();
+    const upload = (group) => Object.keys(group.meshes).map((m) => {
+      const s = group.meshes[m];
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      [[s.pos, 3], [s.nrm, 3], [s.uv, 2]].forEach(([data, size], i) => {
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(i);
+        gl.vertexAttribPointer(i, size, gl.FLOAT, false, 0, 0);
+      });
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(s.idx), gl.STATIC_DRAW);
+      return { vao, count: s.idx.length, mat: Number(m) };
+    });
+    const parts = { front: upload(geo.front), body: upload(geo.body), spine: upload(geo.spine) };
+    const empty = gl.createVertexArray();
+
+    const SIZE = 2048;
+    const shadowTex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE4);
+    gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SIZE, SIZE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+    const fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadowTex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+    const texture = (unit, source, repeat) => {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+    };
+    // cloth grain, made here as a tileable normal map
+    const G = 256, height = new Float32Array(G * G), grain = new Uint8Array(G * G * 4);
+    let seed = 11;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < G * G; i++) height[i] = random();
+    const at = (x, y) => height[((y + G) % G) * G + ((x + G) % G)];
+    const soft = (x, y) => (at(x, y) * 2 + at(x + 1, y) + at(x - 1, y) + at(x, y + 1) + at(x, y - 1)) / 6 + (((x >> 1) + (y >> 1)) % 2) * 0.12;
+    for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
+      const nx = (soft(x - 1, y) - soft(x + 1, y)) * 1.5, ny = (soft(x, y - 1) - soft(x, y + 1)) * 1.5, len = Math.hypot(nx, ny, 1), o = (y * G + x) * 4;
+      grain[o] = (nx / len * 0.5 + 0.5) * 255; grain[o + 1] = (ny / len * 0.5 + 0.5) * 255; grain[o + 2] = (1 / len * 0.5 + 0.5) * 255; grain[o + 3] = 255;
+    }
+    texture(3, new ImageData(new Uint8ClampedArray(grain.buffer), G, G), true);
+
+    const mul = (a, b) => { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
+    const move = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
+    const rx = (a) => [1, 0, 0, 0, 0, Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1];
+    const ry = (a) => [Math.cos(a), 0, -Math.sin(a), 0, 0, 1, 0, 0, Math.sin(a), 0, Math.cos(a), 0, 0, 0, 0, 1];
+    const rz = (a) => [Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+    const squash = (k) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, k, 0, 0, 0, 0, 1];
+
+    // the key light's view, for shadows
+    const L = [-0.36, 0.52, 0.78].map((v) => v / Math.hypot(0.36, 0.52, 0.78));
+    const side = (() => { const v = [L[2], 0, -L[0]]; const n = Math.hypot(...v); return v.map((c) => c / n); })();
+    const up = [L[1] * side[2] - L[2] * side[1], L[2] * side[0] - L[0] * side[2], L[0] * side[1] - L[1] * side[0]];
+    const E = 150;
+    const light = [side[0] / E, up[0] / E, -L[0] / 300, 0, side[1] / E, up[1] / E, -L[1] / 300, 0, side[2] / E, up[2] / E, -L[2] / 300, 0, 0, 0, 0, 1];
+
+    const scale = 2;
+    canvas.width = 390 * scale;
+    canvas.height = 844 * scale;
+    const f = 1 / Math.tan(14 * Math.PI / 180), aspect = 390 / 844, near = 40, far = 1400;
+    const view = (dist) => [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far) + dist * (far + near) / (far - near), dist];
+
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    const inOut = (v) => v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
+    const outQuint = (v) => 1 - Math.pow(1 - v, 5);
+    const mix = (a, b, k) => a + (b - a) * k;
+    let begin = 0, last = 0;
+
+    const draw = (now) => {
+      if (!begin) { begin = now; last = now; }
+      const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
+      last = now;
+      const age = (now - begin) / 1000;
+      const step = Math.min(dt / 1.6, Math.abs(this.want - this.openT));
+      this.openT = calm ? this.want : this.openT + (this.want > this.openT ? step : -step);
+      if (!this.drag) {
+        const back = calm ? 0 : Math.exp(-dt * 4.5);
+        this.turn.yaw *= back;
+        this.turn.pitch *= back;
+      }
+      const t = this.openT;
+      const e = inOut(t);
+      const closed = 1 - e;
+      const arrive = calm ? 1 : outQuint(clamp(age / 2.2));
+      const float = 0;
+      const yaw = mix(-0.4, 0, e) - 1.7 * (1 - arrive) + Math.sin(age * 0.55) * 0.09 * float + this.turn.yaw;
+      this.cur = {
+        pitch: mix(0.09, -0.06, e) + this.turn.pitch,
+        pan: mix(37, -46.5, e) - 46 * (1 - arrive) + Math.sin(age * 0.9) * 1.1 * float,
+        dist: mix(720, 600, e) + 170 * (1 - arrive)
+      };
+      const roll = -Math.PI / 2 * inOut(clamp(t / 0.62));
+      const peek = calm || this.want || t > 0 ? 0 : Math.pow(Math.sin(Math.PI * clamp((age - 2.2) / 1.5)), 2) * 0.36;
+      const swing = Math.PI * 0.994 * inOut(clamp((t - 0.24) / 0.76)) + peek;
+      // rest when nothing moves
+      const pose = [t, swing, yaw, this.cur.pitch, this.cur.pan, this.cur.dist].map((n) => n.toFixed(3)).join();
+      if (pose === this.drawn) { this.frame = requestAnimationFrame(draw); return; }
+      this.drawn = pose;
+      const root = mul(move(0, this.cur.pan, 0), mul(rx(this.cur.pitch), mul(ry(yaw), rz(roll))));
+      const hx = -geo.W / 2 + 0.2, hz = geo.T / 2 - geo.C;
+      const models = {
+        front: mul(root, mul(move(hx, 0, hz), mul(ry(-swing), move(-hx, 0, -hz)))),
+        body: root,
+        spine: mul(root, mul(move(0, 0, -geo.T / 2), mul(squash(1 - (swing / Math.PI) * (geo.C / geo.T)), move(0, 0, geo.T / 2))))
+      };
+      const drawParts = (program, withMat) => {
+        for (const name of Object.keys(parts)) {
+          gl.uniformMatrix4fv(loc(program, 'uModel'), false, models[name]);
+          for (const m of parts[name]) {
+            if (withMat) gl.uniform1i(loc(program, 'uMat'), m.mat);
+            gl.bindVertexArray(m.vao);
+            gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+          }
+        }
+      };
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.viewport(0, 0, SIZE, SIZE);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthMask(true);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(depth);
+      gl.uniformMatrix4fv(loc(depth, 'uLight'), false, light);
+      drawParts(depth, false);
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      const v = view(this.cur.dist);
+
+      gl.useProgram(back);
+      gl.depthMask(false);
+      gl.uniformMatrix4fv(loc(back, 'uView'), false, v);
+      gl.uniformMatrix4fv(loc(back, 'uLight'), false, light);
+      gl.uniform1i(loc(back, 'uShadow'), 4);
+      gl.bindVertexArray(empty);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.depthMask(true);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+
+      gl.useProgram(main);
+      gl.uniformMatrix4fv(loc(main, 'uView'), false, v);
+      gl.uniformMatrix4fv(loc(main, 'uLight'), false, light);
+      gl.uniform1f(loc(main, 'uDist'), this.cur.dist);
+      gl.uniform1f(loc(main, 'uOpen'), swing / Math.PI);
+      ['uCover', 'uSign', 'uPhoto', 'uGrain', 'uShadow'].forEach((n, i) => gl.uniform1i(loc(main, n), i));
+      drawParts(main, true);
+      this.frame = requestAnimationFrame(draw);
+    };
+
+    Promise.all(['/_blob/7a765cade0b9a0a8130d4bcb8015469e', '/_blob/8890f07fcf4eef4b17fafc3d83e71d3d', '/_blob/26073af97f308402480bb857ffe9e391'].map((url) => fetch(url).then((res) => res.blob()).then((blob) => createImageBitmap(blob))))
+      .then((images) => {
+        images.forEach((image, unit) => texture(unit, image, false));
+        this.setState({ ready: true });
+        this.frame = requestAnimationFrame(draw);
+      })
+      .catch((error) => console.error(error));
+  }
+
+  toggle() {
+    this.want = this.want ? 0 : 1;
+    this.turn = { yaw: 0, pitch: 0 };
+    this.setState({ open: !!this.want });
+  }
+
+  // from the keyboard, focus follows to the button that replaces the one just pressed
+  press(event) {
+    const keys = event && event.detail === 0;
+    this.toggle();
+    if (!keys) return;
+    clearTimeout(this.focusTimer);
+    this.focusTimer = setTimeout(() => {
+      const next = this.want ? this.closeButton : this.openButton;
+      if (next) next.focus();
+    }, 800);
+  }
+
+  // photo page: 390 x 275 window, 2.8 times larger when zoomed
+  hold(x, y) {
+    return { x: Math.max(390 - 390 * 2.8, Math.min(0, x)), y: Math.max(275 - 275 * 2.8, Math.min(0, y)) };
+  }
+
+  renderVals() {
+    const open = this.state.open;
+    return {
+      attach: this.attach,
+      waiting: !this.state.ready,
+      open,
+      toggle: (event) => this.press(event),
+      openRef: this.openRef,
+      closeRef: this.closeRef,
+      page: this.state.page,
+      showPage: () => this.setState({ page: true, zoom: false, x: 0, y: 0 }),
+      hidePage: () => this.setState({ page: false }),
+      chromeVis: open ? 'hidden' : 'visible',
+      closeVis: open ? 'visible' : 'hidden',
+      pageTransform: this.state.zoom ? 'translate(' + this.state.x + 'px, ' + this.state.y + 'px) scale(2.8)' : 'translate(0px, 0px) scale(1)',
+      pageMove: this.panning ? 'none' : 'transform 360ms cubic-bezier(0.23, 1, 0.32, 1)',
+      pageHint: this.state.zoom ? 'Drag to move, tap to zoom out' : 'Tap the page to zoom in',
+      pageDown: (event) => {
+        this.pan = { x: event.clientX, y: event.clientY, moved: 0 };
+        event.currentTarget.setPointerCapture(event.pointerId);
+      },
+      pageMoveBy: (event) => {
+        const d = this.pan;
+        if (!d || !this.state.zoom) return;
+        const dx = event.clientX - d.x, dy = event.clientY - d.y;
+        d.moved += Math.abs(dx) + Math.abs(dy);
+        d.x = event.clientX; d.y = event.clientY;
+        this.panning = true;
+        const box = event.currentTarget.getBoundingClientRect(), k = 390 / box.width;
+        this.setState(this.hold(this.state.x + dx * k, this.state.y + dy * k));
+      },
+      pageUp: (event) => {
+        const d = this.pan;
+        this.pan = null;
+        this.panning = false;
+        if (!d || d.moved >= 5) { this.setState({}); return; }
+        if (this.state.zoom) { this.setState({ zoom: false, x: 0, y: 0 }); return; }
+        const box = event.currentTarget.getBoundingClientRect(), k = 390 / box.width;
+        const px = (event.clientX - box.left) * k, py = (event.clientY - box.top) * k;
+        this.setState(Object.assign({ zoom: true }, this.hold(195 - px * 2.8, 137 - py * 2.8)));
+      },
+      pageKey: (event) => {
+        if (event.detail !== 0) return;
+        this.setState(this.state.zoom ? { zoom: false, x: 0, y: 0 } : Object.assign({ zoom: true }, this.hold(195 - 175 * 2.8, 137 - 105 * 2.8)));
+      },
+      label: open ? 'Close passport' : 'Open passport',
+      chrome: open ? 0 : 1,
+      chromeShift: open ? 'translateY(14px)' : 'translateY(0px)',
+      chromeEvents: open ? 'none' : 'auto',
+      closeShow: open ? 1 : 0,
+      closeEvents: open ? 'auto' : 'none',
+      closeDelay: open ? '700ms' : '0ms',
+      down: (event) => {
+        this.drag = { x: event.clientX, y: event.clientY, moved: 0 };
+        event.currentTarget.setPointerCapture(event.pointerId);
+      },
+      move: (event) => {
+        const d = this.drag;
+        if (!d) return;
+        const dx = event.clientX - d.x, dy = event.clientY - d.y;
+        d.moved += Math.abs(dx) + Math.abs(dy);
+        d.x = event.clientX; d.y = event.clientY;
+        if (d.moved < 5) return;
+        const limit = (value, max) => Math.max(-max, Math.min(max, value));
+        const reach = this.want ? 0.4 : 1.4;
+        this.turn.yaw = limit(this.turn.yaw + dx * 0.007, reach);
+        this.turn.pitch = limit(this.turn.pitch + dy * 0.004, 0.5);
+      },
+      up: (event) => {
+        const d = this.drag;
+        this.drag = null;
+        if (!d || d.moved >= 5) return;
+        const box = event.currentTarget.getBoundingClientRect();
+        // open book: the lower half is the photo page
+        if (this.want && (event.clientY - box.top) / box.height > 0.5) this.setState({ page: true, zoom: false, x: 0, y: 0 });
+        else this.toggle();
+      },
+      cancel: () => { this.drag = null; }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Activity.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Activity",
+      "w": 390,
+      "x": 0,
+      "y": 3300
+    },
+    "Book.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Passport book 3D",
+      "w": 600,
+      "x": 3760,
+      "y": 0
+    },
+    "BorderPass.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Border pass",
+      "w": 390,
+      "x": 1880,
+      "y": 2200
+    },
+    "ChangePin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Change PIN",
+      "w": 390,
+      "x": 1410,
+      "y": 3300
+    },
+    "Checkpoint.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "At the checkpoint",
+      "w": 390,
+      "x": 940,
+      "y": 2200
+    },
+    "Chip.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Read chip",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "ChipFailed.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Chip not read",
+      "w": 390,
+      "x": 0,
+      "y": 4400
+    },
+    "Declare.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Border questions",
+      "w": 390,
+      "x": 1410,
+      "y": 2200
+    },
+    "Detail.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "What was shared",
+      "w": 390,
+      "x": 470,
+      "y": 3300
+    },
+    "FaceFailed.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Face not matched",
+      "w": 390,
+      "x": 470,
+      "y": 4400
+    },
+    "FaceScan.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Face scan",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "Home.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Home",
+      "w": 390,
+      "x": 0,
+      "y": 1100
+    },
+    "NewTrip.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "New trip",
+      "w": 390,
+      "x": 940,
+      "y": 1100
+    },
+    "Pass.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Airport pass",
+      "w": 390,
+      "x": 470,
+      "y": 2200
+    },
+    "Pin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Create PIN",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "Prototype.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Try the app",
+      "w": 390,
+      "x": -1300,
+      "y": 0
+    },
+    "Reveal.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Passport added",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Scan.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Scan photo page",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Settings.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Security",
+      "w": 390,
+      "x": 940,
+      "y": 3300
+    },
+    "SignIn.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Sign in",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Travelers.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Travelers",
+      "w": 390,
+      "x": 1410,
+      "y": 1100
+    },
+    "Trip.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Your trip",
+      "w": 390,
+      "x": 1880,
+      "y": 1100
+    },
+    "Trips.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Trips",
+      "w": 390,
+      "x": 470,
+      "y": 1100
+    },
+    "TripsEmpty.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "No trips yet",
+      "w": 390,
+      "x": 940,
+      "y": 4400
+    },
+    "Verify.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "Automatic check",
+      "w": 390,
+      "x": 0,
+      "y": 2200
+    },
+    "Welcome.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 44,
+      "title": "No passport yet",
+      "w": 390,
+      "x": 1410,
+      "y": 4400
+    },
+    "Launch.dc.html": {
+      "x": -470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Launch",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "Cover.dc.html": {
+      "x": 0,
+      "y": -1300,
+      "w": 1440,
+      "h": 900,
+      "title": "Cover"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-08T12:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "row0": {
+      "kind": "title1",
+      "maxW": 3680,
+      "text": "Set up",
+      "w": 240,
+      "x": 0,
+      "y": -250
+    },
+    "row1": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "Plan a trip",
+      "w": 240,
+      "x": 0,
+      "y": 850
+    },
+    "row2": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "At the airport",
+      "w": 240,
+      "x": 0,
+      "y": 1950
+    },
+    "row3": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "History and security",
+      "w": 240,
+      "x": 0,
+      "y": 3050
+    },
+    "row4": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "When something goes wrong",
+      "w": 240,
+      "x": 0,
+      "y": 4150
+    },
+    "try": {
+      "kind": "title1",
+      "maxW": 390,
+      "text": "Try the app",
+      "w": 240,
+      "x": -1300,
+      "y": -250
+    }
+  },
+  "order": [
+    "Launch.dc.html",
+    "Cover.dc.html",
+    "Prototype.dc.html",
+    "SignIn.dc.html",
+    "Welcome.dc.html",
+    "Scan.dc.html",
+    "Reveal.dc.html",
+    "Chip.dc.html",
+    "FaceScan.dc.html",
+    "Pin.dc.html",
+    "Home.dc.html",
+    "Trips.dc.html",
+    "NewTrip.dc.html",
+    "Travelers.dc.html",
+    "Trip.dc.html",
+    "Verify.dc.html",
+    "Pass.dc.html",
+    "Checkpoint.dc.html",
+    "Declare.dc.html",
+    "BorderPass.dc.html",
+    "Activity.dc.html",
+    "Detail.dc.html",
+    "Settings.dc.html",
+    "ChangePin.dc.html",
+    "ChipFailed.dc.html",
+    "FaceFailed.dc.html",
+    "TripsEmpty.dc.html",
+    "Book.dc.html"
+  ],
+  "pages": [],
+  "title": "US Digital ID app concept"
+}
