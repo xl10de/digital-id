@@ -4,7 +4,7 @@
 
 **Your passport, on your iPhone.** A front-end design proposal for a digital ID app: sign in, add a passport, watch it open in 3D, and use it at the airport.
 
-### [▶ Open the app](LIVE_URL)
+### [▶ Open the app](https://us-digital-id.vercel.app)
 
 On an iPhone, open that link in Safari, tap **Share**, then **Add to Home Screen**. It opens full screen, like an app.
 
